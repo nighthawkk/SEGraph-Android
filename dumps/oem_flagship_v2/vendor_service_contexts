@@ -1,0 +1,7 @@
+# Vendor AIDL Binder service_contexts
+android.hardware.audio.core.IConfig/default   u:object_r:hal_audio_service:s0
+android.hardware.audio.core.IModule/default   u:object_r:hal_audio_service:s0
+
+# OEM Flagship v2 Custom Vendor Services
+vendor.oem.diag.IDiagManager/default          u:object_r:vendor_diag_svc_type:s0
+vendor.oem.perf.IPerfBooster                  u:object_r:hal_perf_oem_service:s0

@@ -1,0 +1,8 @@
+{
+  "name": "audioserver_pivot",
+  "description": "Map post-exploitation blast radius and pivot chains from audioserver to system_server",
+  "source": "audioserver",
+  "target": "system_server",
+  "max_hops": 3,
+  "apply_runtime_pruning": true
+}

@@ -1,0 +1,7 @@
+{
+  "name": "oem_hal_overprivilege",
+  "description": "Diff OEM firmware against AOSP 15 baseline to find over-privileged vendor HALs and sockets",
+  "baseline": "profiles/aosp_android15.json",
+  "target": "dumps/oem_flagship_v2",
+  "from_domain": "untrusted_app"
+}

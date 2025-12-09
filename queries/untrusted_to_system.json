@@ -1,0 +1,8 @@
+{
+  "name": "untrusted_to_system",
+  "description": "Find multi-hop sandbox escape paths from untrusted_app to system_server",
+  "source": "untrusted_app",
+  "target": "system_server",
+  "max_hops": 3,
+  "apply_runtime_pruning": true
+}

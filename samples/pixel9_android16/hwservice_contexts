@@ -1,0 +1,2 @@
+# HwBinder HIDL hwservice_contexts
+android.hardware.audio@7.1::IDevicesFactory   u:object_r:hal_audio_service:s0

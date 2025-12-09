@@ -1,0 +1,15 @@
+# Platform Binder service_contexts (AOSP 15 / 16)
+media.audio_flinger                       u:object_r:audio_service:s0
+media.audio_policy                        u:object_r:audio_policy_service:s0
+permission_checker                        u:object_r:permission_checker_service:s0
+audio_policy                              u:object_r:audio_policy_service:s0
+media.player                              u:object_r:media_S2_service:s0
+SurfaceFlinger                            u:object_r:surfaceflinger_service:s0
+activity                                  u:object_r:activity_service:s0
+# Vendor AIDL Binder service_contexts
+android.hardware.audio.core.IConfig/default   u:object_r:hal_audio_service:s0
+android.hardware.audio.core.IModule/default   u:object_r:hal_audio_service:s0
+# HwBinder HIDL hwservice_contexts
+android.hardware.audio@7.1::IDevicesFactory   u:object_r:hal_audio_service:s0
+# VndBinder vndservice_contexts
+vendor.audio.tuningservice                    u:object_r:hal_audio_service:s0
