@@ -9,3 +9,6 @@ build/
 reports/
 *.o
 native_probe
+
+.vscode/
+.DS_Store
