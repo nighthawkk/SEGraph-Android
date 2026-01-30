@@ -49,7 +49,11 @@ DEFAULT_SERVICE_OWNER_MAP: dict[str, str] = {
     "hal_neuralnetworks_service": "hal_neuralnetworks_default",
     "hal_power_service": "hal_power_default",
     "hal_sensors_service": "hal_sensors_default",
+    "hal_keymint_service": "hal_keymint_default",
+    "hal_bluetooth_service": "hal_bluetooth_default",
+    "bluetooth_manager_service": "bluetooth",
     "vendor_diag_service": "vendor_diag_service",
+    "vendor_diag_svc_type": "vendor_diag_service",
     "hal_perf_oem_service": "hal_perf_oem_default",
     "vnd_audio_service": "hal_audio_default",
 }
@@ -59,6 +63,41 @@ DEFAULT_EXPOSED_INTERFACES: dict[str, tuple[str, ...]] = {
         "android.media.IAudioFlingerService",
         "android.media.IAudioTrack",
         "android.media.IAudioRecord",
+    ),
+    "SurfaceFlinger": (
+        "android.gui.ISurfaceComposer",
+        "android.gui.IGraphicBufferProducer",
+    ),
+    "media.camera": (
+        "android.hardware.ICameraService",
+        "android.hardware.camera2.ICameraDeviceUser",
+    ),
+    "media.codec": (
+        "android.media.IMediaCodecService",
+        "android.hardware.media.c2.IComponentStore",
+    ),
+    "android.system.keystore2.IKeystoreService/default": (
+        "android.system.keystore2.IKeystoreService",
+        "android.system.keystore2.IKeystoreSecurityLevel",
+    ),
+    "bluetooth_manager": (
+        "android.bluetooth.IBluetoothManager",
+        "android.bluetooth.IBluetoothGatt",
+    ),
+    "activity": (
+        "android.app.IActivityManager",
+        "android.app.IActivityTaskManager",
+    ),
+    "vold": (
+        "android.os.IVold",
+        "android.os.IVoldMountCallback",
+    ),
+    "netd": (
+        "android.net.INetd",
+        "android.net.dns.IDnsResolver",
+    ),
+    "installd": (
+        "android.os.IInstalld",
     ),
     "permission_checker": (
         "IAudioFlingerClient callbacks",

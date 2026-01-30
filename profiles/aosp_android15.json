@@ -2,21 +2,42 @@
   "profile_version": "1.0",
   "android_release": "AOSP Android 15 (AP3A)",
   "domains": [
+    "adbd",
+    "app_zygote",
     "audioserver",
+    "bluetooth",
     "cameraserver",
     "hal_audio_default",
+    "hal_bluetooth_default",
+    "hal_camera_default",
+    "hal_graphics_composer_default",
+    "hal_keymint_default",
     "hwservicemanager",
     "init",
+    "installd",
     "isolated_app",
+    "kernel",
+    "keystore",
+    "lmkd",
+    "logd",
     "mediacodec",
     "mediaserver",
+    "netd",
+    "platform_app",
+    "priv_app",
     "servicemanager",
+    "shell",
     "surfaceflinger",
+    "system_app",
     "system_server",
+    "tombstoned",
+    "ueventd",
     "untrusted_app",
     "vendor_init",
     "vndservicemanager",
-    "webview_zygote"
+    "vold",
+    "webview_zygote",
+    "zygote"
   ],
   "services": [
     {
@@ -77,13 +98,40 @@
       "exposed_interfaces": []
     },
     {
+      "service_name": "media.codec",
+      "selinux_context": "u:object_r:mediacodec_service:s0",
+      "selinux_type": "mediacodec_service",
+      "bus_type": "binder",
+      "owner_domain": "mediacodec",
+      "is_cpp_native": true,
+      "exposed_interfaces": [
+        "android.media.IMediaCodecService",
+        "android.hardware.media.c2.IComponentStore"
+      ]
+    },
+    {
+      "service_name": "media.camera",
+      "selinux_context": "u:object_r:cameraserver_service:s0",
+      "selinux_type": "cameraserver_service",
+      "bus_type": "binder",
+      "owner_domain": "cameraserver",
+      "is_cpp_native": true,
+      "exposed_interfaces": [
+        "android.hardware.ICameraService",
+        "android.hardware.camera2.ICameraDeviceUser"
+      ]
+    },
+    {
       "service_name": "SurfaceFlinger",
       "selinux_context": "u:object_r:surfaceflinger_service:s0",
       "selinux_type": "surfaceflinger_service",
       "bus_type": "binder",
       "owner_domain": "surfaceflinger",
       "is_cpp_native": true,
-      "exposed_interfaces": []
+      "exposed_interfaces": [
+        "android.gui.ISurfaceComposer",
+        "android.gui.IGraphicBufferProducer"
+      ]
     },
     {
       "service_name": "activity",
@@ -92,7 +140,78 @@
       "bus_type": "binder",
       "owner_domain": "system_server",
       "is_cpp_native": false,
+      "exposed_interfaces": [
+        "android.app.IActivityManager",
+        "android.app.IActivityTaskManager"
+      ]
+    },
+    {
+      "service_name": "package",
+      "selinux_context": "u:object_r:package_service:s0",
+      "selinux_type": "package_service",
+      "bus_type": "binder",
+      "owner_domain": "system_server",
+      "is_cpp_native": false,
       "exposed_interfaces": []
+    },
+    {
+      "service_name": "android.system.keystore2.IKeystoreService/default",
+      "selinux_context": "u:object_r:keystore_service:s0",
+      "selinux_type": "keystore_service",
+      "bus_type": "binder",
+      "owner_domain": "keystore",
+      "is_cpp_native": true,
+      "exposed_interfaces": [
+        "android.system.keystore2.IKeystoreService",
+        "android.system.keystore2.IKeystoreSecurityLevel"
+      ]
+    },
+    {
+      "service_name": "bluetooth_manager",
+      "selinux_context": "u:object_r:bluetooth_manager_service:s0",
+      "selinux_type": "bluetooth_manager_service",
+      "bus_type": "binder",
+      "owner_domain": "bluetooth",
+      "is_cpp_native": true,
+      "exposed_interfaces": [
+        "android.bluetooth.IBluetoothManager",
+        "android.bluetooth.IBluetoothGatt"
+      ]
+    },
+    {
+      "service_name": "netd",
+      "selinux_context": "u:object_r:netd_service:s0",
+      "selinux_type": "netd_service",
+      "bus_type": "binder",
+      "owner_domain": "netd",
+      "is_cpp_native": true,
+      "exposed_interfaces": [
+        "android.net.INetd",
+        "android.net.dns.IDnsResolver"
+      ]
+    },
+    {
+      "service_name": "vold",
+      "selinux_context": "u:object_r:vold_service:s0",
+      "selinux_type": "vold_service",
+      "bus_type": "binder",
+      "owner_domain": "vold",
+      "is_cpp_native": true,
+      "exposed_interfaces": [
+        "android.os.IVold",
+        "android.os.IVoldMountCallback"
+      ]
+    },
+    {
+      "service_name": "installd",
+      "selinux_context": "u:object_r:installd_service:s0",
+      "selinux_type": "installd_service",
+      "bus_type": "binder",
+      "owner_domain": "installd",
+      "is_cpp_native": true,
+      "exposed_interfaces": [
+        "android.os.IInstalld"
+      ]
     },
     {
       "service_name": "android.hardware.audio.core.IConfig/default",
@@ -113,6 +232,42 @@
       "selinux_type": "hal_audio_service",
       "bus_type": "binder",
       "owner_domain": "hal_audio_default",
+      "is_cpp_native": true,
+      "exposed_interfaces": []
+    },
+    {
+      "service_name": "android.hardware.camera.provider.ICameraProvider/default",
+      "selinux_context": "u:object_r:hal_camera_service:s0",
+      "selinux_type": "hal_camera_service",
+      "bus_type": "binder",
+      "owner_domain": "hal_camera_default",
+      "is_cpp_native": true,
+      "exposed_interfaces": []
+    },
+    {
+      "service_name": "android.hardware.graphics.composer3.IComposer/default",
+      "selinux_context": "u:object_r:hal_graphics_composer_service:s0",
+      "selinux_type": "hal_graphics_composer_service",
+      "bus_type": "binder",
+      "owner_domain": "hal_graphics_composer_default",
+      "is_cpp_native": true,
+      "exposed_interfaces": []
+    },
+    {
+      "service_name": "android.hardware.security.keymint.IKeyMintDevice/default",
+      "selinux_context": "u:object_r:hal_keymint_service:s0",
+      "selinux_type": "hal_keymint_service",
+      "bus_type": "binder",
+      "owner_domain": "hal_keymint_default",
+      "is_cpp_native": true,
+      "exposed_interfaces": []
+    },
+    {
+      "service_name": "android.hardware.bluetooth.IBluetoothHci/default",
+      "selinux_context": "u:object_r:hal_bluetooth_service:s0",
+      "selinux_type": "hal_bluetooth_service",
+      "bus_type": "binder",
+      "owner_domain": "hal_bluetooth_default",
       "is_cpp_native": true,
       "exposed_interfaces": []
     },
@@ -156,6 +311,34 @@
         "has_fd_use": false
       }
     ],
+    "bluetooth": [
+      {
+        "target": "hal_bluetooth_default",
+        "edge_type": "CAN_BINDER_CALL",
+        "service_or_node": "android.hardware.bluetooth.IBluetoothHci/default",
+        "has_fd_use": false
+      },
+      {
+        "target": "system_server",
+        "edge_type": "CAN_BINDER_CALL",
+        "service_or_node": "activity",
+        "has_fd_use": false
+      }
+    ],
+    "cameraserver": [
+      {
+        "target": "hal_camera_default",
+        "edge_type": "CAN_PASS_FD",
+        "service_or_node": "android.hardware.camera.provider.ICameraProvider/default",
+        "has_fd_use": true
+      },
+      {
+        "target": "surfaceflinger",
+        "edge_type": "CAN_BINDER_CALL",
+        "service_or_node": "SurfaceFlinger",
+        "has_fd_use": false
+      }
+    ],
     "hal_audio_default": [
       {
         "target": "system_server",
@@ -182,11 +365,205 @@
         "has_fd_use": false
       }
     ],
+    "keystore": [
+      {
+        "target": "hal_keymint_default",
+        "edge_type": "CAN_BINDER_CALL",
+        "service_or_node": "android.hardware.security.keymint.IKeyMintDevice/default",
+        "has_fd_use": false
+      }
+    ],
     "mediaserver": [
+      {
+        "target": "mediacodec",
+        "edge_type": "CAN_BINDER_CALL",
+        "service_or_node": "media.codec",
+        "has_fd_use": false
+      },
       {
         "target": "system_server",
         "edge_type": "CAN_BINDER_CALL",
         "service_or_node": "activity",
+        "has_fd_use": false
+      }
+    ],
+    "platform_app": [
+      {
+        "target": "surfaceflinger",
+        "edge_type": "CAN_BINDER_CALL",
+        "service_or_node": "SurfaceFlinger",
+        "has_fd_use": false
+      },
+      {
+        "target": "system_server",
+        "edge_type": "CAN_BINDER_CALL",
+        "service_or_node": "activity",
+        "has_fd_use": false
+      }
+    ],
+    "priv_app": [
+      {
+        "target": "audioserver",
+        "edge_type": "CAN_BINDER_CALL",
+        "service_or_node": "media.audio_flinger",
+        "has_fd_use": false
+      },
+      {
+        "target": "bluetooth",
+        "edge_type": "CAN_BINDER_CALL",
+        "service_or_node": "bluetooth_manager",
+        "has_fd_use": false
+      },
+      {
+        "target": "keystore",
+        "edge_type": "CAN_BINDER_CALL",
+        "service_or_node": "android.system.keystore2.IKeystoreService/default",
+        "has_fd_use": false
+      },
+      {
+        "target": "surfaceflinger",
+        "edge_type": "CAN_BINDER_CALL",
+        "service_or_node": "SurfaceFlinger",
+        "has_fd_use": false
+      },
+      {
+        "target": "system_server",
+        "edge_type": "CAN_BINDER_CALL",
+        "service_or_node": "activity",
+        "has_fd_use": false
+      }
+    ],
+    "shell": [
+      {
+        "target": "audioserver",
+        "edge_type": "CAN_BINDER_CALL",
+        "service_or_node": "media.audio_flinger",
+        "has_fd_use": false
+      },
+      {
+        "target": "cameraserver",
+        "edge_type": "CAN_BINDER_CALL",
+        "service_or_node": "media.camera",
+        "has_fd_use": false
+      },
+      {
+        "target": "surfaceflinger",
+        "edge_type": "CAN_BINDER_CALL",
+        "service_or_node": "SurfaceFlinger",
+        "has_fd_use": false
+      },
+      {
+        "target": "system_server",
+        "edge_type": "CAN_BINDER_CALL",
+        "service_or_node": "activity",
+        "has_fd_use": false
+      },
+      {
+        "target": "logdw_socket",
+        "edge_type": "CAN_RW_UNIX_SOCKET",
+        "service_or_node": "/dev/socket/logdw",
+        "has_fd_use": false
+      }
+    ],
+    "surfaceflinger": [
+      {
+        "target": "hal_graphics_composer_default",
+        "edge_type": "CAN_PASS_FD",
+        "service_or_node": "android.hardware.graphics.composer3.IComposer/default",
+        "has_fd_use": true
+      },
+      {
+        "target": "gpu_device",
+        "edge_type": "CAN_IOCTL_CHR_DEV",
+        "service_or_node": "/dev/kgsl-3d0",
+        "has_fd_use": false
+      }
+    ],
+    "system_app": [
+      {
+        "target": "bluetooth",
+        "edge_type": "CAN_BINDER_CALL",
+        "service_or_node": "bluetooth_manager",
+        "has_fd_use": false
+      },
+      {
+        "target": "keystore",
+        "edge_type": "CAN_BINDER_CALL",
+        "service_or_node": "android.system.keystore2.IKeystoreService/default",
+        "has_fd_use": false
+      },
+      {
+        "target": "system_server",
+        "edge_type": "CAN_BINDER_CALL",
+        "service_or_node": "activity",
+        "has_fd_use": false
+      }
+    ],
+    "system_server": [
+      {
+        "target": "installd",
+        "edge_type": "CAN_BINDER_CALL",
+        "service_or_node": "installd",
+        "has_fd_use": false
+      },
+      {
+        "target": "netd",
+        "edge_type": "CAN_BINDER_CALL",
+        "service_or_node": "netd",
+        "has_fd_use": false
+      },
+      {
+        "target": "vold",
+        "edge_type": "CAN_BINDER_CALL",
+        "service_or_node": "vold",
+        "has_fd_use": false
+      },
+      {
+        "target": "init",
+        "edge_type": "CAN_RW_UNIX_SOCKET",
+        "service_or_node": "/dev/socket/property_service",
+        "has_fd_use": false
+      },
+      {
+        "target": "lmkd",
+        "edge_type": "CAN_RW_UNIX_SOCKET",
+        "service_or_node": "/dev/socket/lmkd",
+        "has_fd_use": false
+      },
+      {
+        "target": "netd",
+        "edge_type": "CAN_RW_UNIX_SOCKET",
+        "service_or_node": "/dev/socket/netd",
+        "has_fd_use": false
+      },
+      {
+        "target": "property_socket",
+        "edge_type": "CAN_RW_UNIX_SOCKET",
+        "service_or_node": "/dev/socket/property_service",
+        "has_fd_use": false
+      },
+      {
+        "target": "tombstoned",
+        "edge_type": "CAN_RW_UNIX_SOCKET",
+        "service_or_node": "/dev/socket/tombstoned_crash",
+        "has_fd_use": false
+      },
+      {
+        "target": "webview_zygote",
+        "edge_type": "CAN_RW_UNIX_SOCKET",
+        "service_or_node": "/dev/socket/webview_zygote",
+        "has_fd_use": false
+      },
+      {
+        "target": "zygote",
+        "edge_type": "CAN_RW_UNIX_SOCKET",
+        "service_or_node": "/dev/socket/zygote",
+        "has_fd_use": false
+      },
+      {
+        "target": "zygote_socket",
+        "edge_type": "CAN_RW_UNIX_SOCKET",
+        "service_or_node": "/dev/socket/zygote",
         "has_fd_use": false
       }
     ],
@@ -198,17 +575,275 @@
         "has_fd_use": true
       },
       {
+        "target": "cameraserver",
+        "edge_type": "CAN_BINDER_CALL",
+        "service_or_node": "media.camera",
+        "has_fd_use": false
+      },
+      {
+        "target": "keystore",
+        "edge_type": "CAN_BINDER_CALL",
+        "service_or_node": "android.system.keystore2.IKeystoreService/default",
+        "has_fd_use": false
+      },
+      {
+        "target": "mediacodec",
+        "edge_type": "CAN_BINDER_CALL",
+        "service_or_node": "media.codec",
+        "has_fd_use": true
+      },
+      {
+        "target": "surfaceflinger",
+        "edge_type": "CAN_BINDER_CALL",
+        "service_or_node": "SurfaceFlinger",
+        "has_fd_use": true
+      },
+      {
+        "target": "dnsproxyd_socket",
+        "edge_type": "CAN_RW_UNIX_SOCKET",
+        "service_or_node": "/dev/socket/dnsproxyd",
+        "has_fd_use": false
+      },
+      {
+        "target": "logdw_socket",
+        "edge_type": "CAN_RW_UNIX_SOCKET",
+        "service_or_node": "/dev/socket/logdw",
+        "has_fd_use": false
+      },
+      {
         "target": "gpu_device",
         "edge_type": "CAN_IOCTL_CHR_DEV",
         "service_or_node": "/dev/kgsl-3d0",
         "has_fd_use": false
       }
     ],
+    "webview_zygote": [
+      {
+        "target": "surfaceflinger",
+        "edge_type": "CAN_BINDER_CALL",
+        "service_or_node": "SurfaceFlinger",
+        "has_fd_use": false
+      },
+      {
+        "target": "isolated_app",
+        "edge_type": "CAN_DOMAIN_TRANSITION",
+        "service_or_node": "exec",
+        "has_fd_use": false
+      }
+    ],
+    "adbd": [
+      {
+        "target": "shell",
+        "edge_type": "CAN_DOMAIN_TRANSITION",
+        "service_or_node": "shell_exec",
+        "has_fd_use": false
+      }
+    ],
+    "app_zygote": [
+      {
+        "target": "isolated_app",
+        "edge_type": "CAN_DOMAIN_TRANSITION",
+        "service_or_node": "exec",
+        "has_fd_use": false
+      }
+    ],
     "init": [
+      {
+        "target": "adbd",
+        "edge_type": "CAN_DOMAIN_TRANSITION",
+        "service_or_node": "adbd_exec",
+        "has_fd_use": false
+      },
       {
         "target": "hal_audio_default",
         "edge_type": "CAN_DOMAIN_TRANSITION",
         "service_or_node": "hal_audio_default_exec",
+        "has_fd_use": false
+      },
+      {
+        "target": "installd",
+        "edge_type": "CAN_DOMAIN_TRANSITION",
+        "service_or_node": "installd_exec",
+        "has_fd_use": false
+      },
+      {
+        "target": "netd",
+        "edge_type": "CAN_DOMAIN_TRANSITION",
+        "service_or_node": "netd_exec",
+        "has_fd_use": false
+      },
+      {
+        "target": "ueventd",
+        "edge_type": "CAN_DOMAIN_TRANSITION",
+        "service_or_node": "ueventd_exec",
+        "has_fd_use": false
+      },
+      {
+        "target": "vendor_init",
+        "edge_type": "CAN_DOMAIN_TRANSITION",
+        "service_or_node": "exec",
+        "has_fd_use": false
+      },
+      {
+        "target": "vold",
+        "edge_type": "CAN_DOMAIN_TRANSITION",
+        "service_or_node": "vold_exec",
+        "has_fd_use": false
+      },
+      {
+        "target": "zygote",
+        "edge_type": "CAN_DOMAIN_TRANSITION",
+        "service_or_node": "zygote_exec",
+        "has_fd_use": false
+      }
+    ],
+    "kernel": [
+      {
+        "target": "init",
+        "edge_type": "CAN_DOMAIN_TRANSITION",
+        "service_or_node": "exec",
+        "has_fd_use": false
+      }
+    ],
+    "vendor_init": [
+      {
+        "target": "hal_audio_default",
+        "edge_type": "CAN_DOMAIN_TRANSITION",
+        "service_or_node": "exec",
+        "has_fd_use": false
+      },
+      {
+        "target": "hal_bluetooth_default",
+        "edge_type": "CAN_DOMAIN_TRANSITION",
+        "service_or_node": "exec",
+        "has_fd_use": false
+      },
+      {
+        "target": "hal_camera_default",
+        "edge_type": "CAN_DOMAIN_TRANSITION",
+        "service_or_node": "exec",
+        "has_fd_use": false
+      },
+      {
+        "target": "hal_graphics_composer_default",
+        "edge_type": "CAN_DOMAIN_TRANSITION",
+        "service_or_node": "exec",
+        "has_fd_use": false
+      },
+      {
+        "target": "hal_keymint_default",
+        "edge_type": "CAN_DOMAIN_TRANSITION",
+        "service_or_node": "exec",
+        "has_fd_use": false
+      }
+    ],
+    "zygote": [
+      {
+        "target": "app_zygote",
+        "edge_type": "CAN_DOMAIN_TRANSITION",
+        "service_or_node": "exec",
+        "has_fd_use": false
+      },
+      {
+        "target": "bluetooth",
+        "edge_type": "CAN_DOMAIN_TRANSITION",
+        "service_or_node": "exec",
+        "has_fd_use": false
+      },
+      {
+        "target": "platform_app",
+        "edge_type": "CAN_DOMAIN_TRANSITION",
+        "service_or_node": "exec",
+        "has_fd_use": false
+      },
+      {
+        "target": "priv_app",
+        "edge_type": "CAN_DOMAIN_TRANSITION",
+        "service_or_node": "exec",
+        "has_fd_use": false
+      },
+      {
+        "target": "system_app",
+        "edge_type": "CAN_DOMAIN_TRANSITION",
+        "service_or_node": "exec",
+        "has_fd_use": false
+      },
+      {
+        "target": "system_server",
+        "edge_type": "CAN_DOMAIN_TRANSITION",
+        "service_or_node": "exec",
+        "has_fd_use": false
+      },
+      {
+        "target": "untrusted_app",
+        "edge_type": "CAN_DOMAIN_TRANSITION",
+        "service_or_node": "exec",
+        "has_fd_use": false
+      },
+      {
+        "target": "webview_zygote",
+        "edge_type": "CAN_DOMAIN_TRANSITION",
+        "service_or_node": "exec",
+        "has_fd_use": false
+      }
+    ],
+    "hal_bluetooth_default": [
+      {
+        "target": "hci_attach_dev",
+        "edge_type": "CAN_IOCTL_CHR_DEV",
+        "service_or_node": "/dev/ttyHS0",
+        "has_fd_use": false
+      }
+    ],
+    "hal_camera_default": [
+      {
+        "target": "dmabuf_system_heap_device",
+        "edge_type": "CAN_IOCTL_CHR_DEV",
+        "service_or_node": "/dev/dma_heap/system",
+        "has_fd_use": false
+      },
+      {
+        "target": "video_device",
+        "edge_type": "CAN_IOCTL_CHR_DEV",
+        "service_or_node": "/dev/video0",
+        "has_fd_use": false
+      }
+    ],
+    "hal_graphics_composer_default": [
+      {
+        "target": "dmabuf_system_heap_device",
+        "edge_type": "CAN_IOCTL_CHR_DEV",
+        "service_or_node": "/dev/dma_heap/system",
+        "has_fd_use": false
+      }
+    ],
+    "hal_keymint_default": [
+      {
+        "target": "tee_device",
+        "edge_type": "CAN_IOCTL_CHR_DEV",
+        "service_or_node": "/dev/tee0",
+        "has_fd_use": false
+      }
+    ],
+    "mediacodec": [
+      {
+        "target": "dmabuf_system_heap_device",
+        "edge_type": "CAN_IOCTL_CHR_DEV",
+        "service_or_node": "/dev/dma_heap/system",
+        "has_fd_use": false
+      },
+      {
+        "target": "gpu_device",
+        "edge_type": "CAN_IOCTL_CHR_DEV",
+        "service_or_node": "/dev/kgsl-3d0",
+        "has_fd_use": false
+      }
+    ],
+    "vold": [
+      {
+        "target": "root_block_device",
+        "edge_type": "CAN_IOCTL_CHR_DEV",
+        "service_or_node": "/dev/block/sda",
         "has_fd_use": false
       }
     ]

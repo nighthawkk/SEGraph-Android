@@ -239,17 +239,28 @@ def build_workbench_snapshot_payload(
     paths = graph.find_paths(source=src_norm, target=tgt_norm, max_hops=max_hops, k=5)
     paths_out = [p.to_dict() for p in paths]
 
-    # Also precompute audioserver -> system_server if different (so switching in static mode has rich scores)
+    # Also precompute key real-world pivot pairs so switching in static GitHub Pages mode has rich scores
     preset_paths: dict[str, list[dict[str, Any]]] = {f"{src_norm}->{tgt_norm}": paths_out}
     for s_cand, t_cand in (
         ("untrusted_app", "system_server"),
+        ("untrusted_app", "zygote"),
         ("audioserver", "system_server"),
         ("isolated_app", "system_server"),
+        ("isolated_app", "zygote"),
         ("hal_audio_default", "system_server"),
+        ("shell", "zygote"),
+        ("shell", "system_server"),
+        ("priv_app", "zygote"),
+        ("priv_app", "vold"),
+        ("system_server", "zygote"),
+        ("zygote", "untrusted_app"),
+        ("webview_zygote", "isolated_app"),
+        ("init", "zygote"),
     ):
         key = f"{s_cand}->{t_cand}"
         if key not in preset_paths and s_cand in domain_ids and t_cand in domain_ids:
-            preset_paths[key] = [p.to_dict() for p in graph.find_paths(s_cand, t_cand, max_hops=max_hops, k=5)]
+            hops_q = max(max_hops, 4) if t_cand in ("zygote", "vold", "netd", "init") else max_hops
+            preset_paths[key] = [p.to_dict() for p in graph.find_paths(s_cand, t_cand, max_hops=hops_q, k=5)]
 
     top_score = max((p["score"] for p in paths_out), default=0)
     if not top_score and diff_list:
@@ -402,8 +413,8 @@ def render_workbench_html(
       font-family: var(--mono); font-size: 11px; font-weight: 600; cursor: pointer;
       text-overflow: ellipsis;
     }}
-    #sel-snapshot {{ max-width: 185px; }}
-    #sel-source, #sel-target {{ max-width: 126px; }}
+    #sel-snapshot {{ max-width: 162px; }}
+    #sel-source, #sel-target {{ max-width: 116px; }}
     #sel-hops {{ width: 32px; }}
     select option {{ background: #111115; color: #FAFAFA; }}
 
@@ -637,6 +648,30 @@ def render_workbench_html(
       border: 1px dashed #3F3F46; background: #09090C; padding: 10px; font-size: 11px; color: var(--muted-hi);
     }}
     .modal-actions {{ display: flex; justify-content: flex-end; gap: 8px; margin-top: 4px; }}
+    .modal.wide {{ width: 760px; max-width: 94vw; max-height: 86vh; overflow-y: auto; }}
+    .usage-grid {{ display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }}
+    .usage-card {{
+      background: #0A0A0D; border: 1px solid var(--border); padding: 12px 13px;
+      display: flex; flex-direction: column; gap: 6px;
+    }}
+    .usage-card h3 {{
+      font-size: 10.5px; letter-spacing: 0.1em; text-transform: uppercase;
+      color: var(--crimson-soft); border-bottom: 1px solid #1C1C21; padding-bottom: 5px;
+    }}
+    .usage-card ul {{ list-style: none; display: flex; flex-direction: column; gap: 5px; }}
+    .usage-card li {{ font-size: 11px; color: var(--text-soft); line-height: 1.48; }}
+    .usage-card li strong {{ color: #FAFAFA; }}
+    .usage-card code {{
+      background: #141419; border: 1px solid #27272A; padding: 0 4px; color: #FF8597; font-size: 10.5px;
+    }}
+    .usage-cmd {{
+      background: #070709; border: 1px solid var(--border); padding: 8px 10px;
+      font-size: 9.8px; color: var(--text-soft); line-height: 1.65; white-space: pre; overflow-x: auto;
+    }}
+    .preset-row {{
+      display: flex; flex-wrap: wrap; align-items: center; gap: 6px;
+      padding-top: 4px; border-top: 1px solid #1C1C21;
+    }}
   </style>
 </head>
 <body>
@@ -668,10 +703,12 @@ def render_workbench_html(
           <option value="2">2</option>
           <option value="3" selected>3</option>
           <option value="4">4</option>
+          <option value="5">5</option>
         </select>
       </div>
       <button class="btn active" id="btn-prune" title="Toggle DAC / mount namespace / seccomp-bpf runtime pruning">PRUNE: ON</button>
       <button class="btn" id="btn-upload" title="Load custom .cil / .te / sepolicy + service_contexts">+ LOAD POLICY</button>
+      <button class="btn" id="btn-usage" title="Interactive Usage Guide &amp; Keyboard Shortcuts">? USAGE</button>
     </div>
 
     <div class="status-badge crit" id="top-status">OEM OVER-PRIVILEGE</div>
@@ -713,6 +750,7 @@ def render_workbench_html(
       <div class="stage-wrap">
         <div class="hud-tl">
           <input class="search-box" id="search-box" type="search" placeholder="Filter domain, service, /dev..." />
+          <button class="btn" id="btn-scope" title="Toggle between Focused Kill-Chain view and Full Multi-Hop Blast Radius">VIEW: FOCUSED</button>
         </div>
         <div class="hud-tr">
           <span class="leg-item"><i class="leg-sq" style="background:#FAFAFA;"></i>ENTRY</span>
@@ -780,6 +818,73 @@ def render_workbench_html(
   </div>
 </div>
 
+<!-- USAGE & CONTROLS GUIDE MODAL -->
+<div class="modal-backdrop" id="usage-modal">
+  <div class="modal wide">
+    <div style="display:flex; justify-content:space-between; align-items:center; gap:12px;">
+      <div style="display:flex; align-items:center; gap:10px;">
+        <h2>SEGraph-Android // Quick Usage Guide</h2>
+        <span class="mode-pill {'live' if mode == 'live' else ''}">{mode_badge}</span>
+      </div>
+      <button class="btn" id="btn-close-usage">ESC</button>
+    </div>
+    <p>BloodHound-style multi-hop attack-path analyzer across Android SELinux domains, Binder/HwBinder/VndBinder services, <code>allowxperm</code> ioctl ranges, UNIX sockets, DAC UID/GID, mount namespaces, and seccomp-bpf filters.</p>
+
+    <div class="usage-grid">
+      <div class="usage-card">
+        <h3>01 // Pivot Querying (Top Bar)</h3>
+        <ul>
+          <li><strong>Snapshot:</strong> Switch between bundled <code>OEM Flagship v2</code>, <code>AOSP Android 15</code>, <code>Pixel 9 Android 16</code>, or uploaded policies.</li>
+          <li><strong>From &rarr; To &amp; Hops:</strong> Pick any SELinux domain pair (e.g. <code>untrusted_app &rarr; zygote</code>, <code>shell &rarr; vold</code>, <code>audioserver &rarr; system_server</code>) across 1&ndash;5 hops.</li>
+          <li><strong>PRUNE: ON/OFF:</strong> Toggle live DAC UID/GID, <code>mountinfo</code>, and seccomp-bpf pruning to reveal blocked theoretical SELinux edges.</li>
+        </ul>
+      </div>
+
+      <div class="usage-card">
+        <h3>02 // Interactive Graph Canvas</h3>
+        <ul>
+          <li><strong>Inspect:</strong> Click any node or edge pill to view SELinux context, UID/GID, capabilities, seccomp profile, and Binder interfaces in the left inspector.</li>
+          <li><strong>Pivot &amp; Arrange:</strong> <strong>Double-click</strong> any domain node to set it as <code>FROM</code>. Drag nodes to rearrange; scroll to zoom; drag background to pan.</li>
+          <li><strong>Focus &amp; Export:</strong> Click <code>VIEW: FOCUSED / FULL</code> to expand all reachable domains, filter with the search box, or click <code>EXPORT SVG</code>.</li>
+        </ul>
+      </div>
+
+      <div class="usage-card">
+        <h3>03 // Bottom Dock &amp; Path Selector</h3>
+        <ul>
+          <li><strong>Attack Paths (Left):</strong> Click <code>PATH #1..#N</code> to isolate a single kill-chain, or <code>ALL KILL CHAINS + OEM DIFF</code> for full overview.</li>
+          <li><strong>OEM vs AOSP Diff:</strong> Highlights vendor-added over-privileged services and sockets. Click any row to jump to that node.</li>
+          <li><strong>allowxperm &amp; Pruned Tabs:</strong> Audit unrestricted <code>/dev/*</code> ioctls (<code>0x0000-0xffff</code>) and inspect edges blocked by DAC/mountns/seccomp.</li>
+        </ul>
+      </div>
+
+      <div class="usage-card">
+        <h3>04 // Load Your Own Device Policy</h3>
+        <ul>
+          <li><strong>In-Browser (<code>+ LOAD POLICY</code>):</strong> Paste or upload <code>.te</code> / <code>.cil</code> rules directly in this page (or raw binary <code>/sys/fs/selinux/policy</code> when running local <code>segraph ui</code>).</li>
+          <li><strong>Live ADB Device Collection:</strong> Pull policy + <code>service_contexts</code> from any attached device or Cuttlefish instance and launch locally:</li>
+        </ul>
+        <div class="usage-cmd"><span style="color:var(--crimson);">$</span> ./collector/collect_live.sh --output ./my_dump
+<span style="color:var(--crimson);">$</span> PYTHONPATH=src python3 -m segraph.cli ui --dump ./my_dump</div>
+      </div>
+    </div>
+
+    <div class="preset-row">
+      <span class="ctrl-lbl" style="margin-right:4px;">Try Quick Preset:</span>
+      <button class="btn" data-preset="untrusted_app|zygote|4">untrusted_app &rarr; zygote</button>
+      <button class="btn" data-preset="shell|zygote|3">shell &rarr; zygote</button>
+      <button class="btn" data-preset="audioserver|system_server|3">audioserver &rarr; system_server</button>
+      <button class="btn" data-preset="isolated_app|system_server|3">isolated_app (sandbox check)</button>
+      <button class="btn" data-preset="priv_app|vold|3">priv_app &rarr; vold</button>
+    </div>
+
+    <div class="modal-actions" style="justify-content:space-between; align-items:center;">
+      <a href="https://github.com/nighthawkk/SEGraph-Android" target="_blank" rel="noopener" style="color:var(--muted-hi); font-size:11px; text-decoration:none; border-bottom:1px solid #3F3F46;">github.com/nighthawkk/SEGraph-Android &nearr;</a>
+      <button class="btn primary" id="btn-done-usage">Got It</button>
+    </div>
+  </div>
+</div>
+
 <script>
   // Cytoscape-compatible data export preserved for programmatic consumers & tests
   const CYTOSCAPE_ELEMENTS = {cy_json};
@@ -799,6 +904,7 @@ def render_workbench_html(
     selectedType: "node",
     selectedId: null,
     filterText: "",
+    fullGraph: false,
     dockTab: "diff",
     dockOpen: true,
     positions: {{}},
@@ -980,12 +1086,7 @@ def render_workbench_html(
       if (dist.has(e.source) && dist.has(e.target)) visibleEdgeSet.add(e);
     }}
 
-    const visibleNodes = [];
-    for (const id of dist.keys()) {{
-      const n = nodeById.get(id);
-      if (n) visibleNodes.push(n);
-    }}
-    const visibleEdges = Array.from(visibleEdgeSet);
+    const allReachableIds = new Set(dist.keys());
 
     // Highlight set (active path or OEM critical kill-chain)
     const activeEdgeKeys = new Set();
@@ -1000,7 +1101,7 @@ def render_workbench_html(
       }}
     }} else {{
       // Overview mode: highlight OEM over-privilege edges AND top path
-      for (const e of visibleEdges) {{
+      for (const e of visibleEdgeSet) {{
         if (e.is_oem_new || e.risk === "CRITICAL") {{
           activeEdgeKeys.add(`${{e.source}}->${{e.target}}`);
           activeNodeIds.add(e.source); activeNodeIds.add(e.target);
@@ -1015,33 +1116,94 @@ def render_workbench_html(
       }}
     }}
 
+    // Keep default canvas focused & readable when a snapshot has 35+ domains; FULL mode or active search shows all
+    const qActive = state.filterText.trim().length > 0;
+    let keepIds = allReachableIds;
+    if (!state.fullGraph && !qActive && allReachableIds.size > 16) {{
+      const priority = new Set([state.source, state.target]);
+      for (const id of activeNodeIds) priority.add(id);
+      for (const p of activePaths) {{
+        const hops = (p.pre_hop ? [p.pre_hop] : []).concat(p.hops || []);
+        for (const h of hops) {{ priority.add(h.source); priority.add(h.target); }}
+      }}
+      for (const id of allReachableIds) {{
+        const n = nodeById.get(id);
+        if (n && (n.is_oem_new || n.risk === "CRITICAL" || n.risk === "HIGH" || id === state.selectedId)) {{
+          priority.add(id);
+        }}
+      }}
+      // Fill up to 16 nodes with closest direct neighbors (preferring high-value core domains like zygote, system_server, surfaceflinger, keystore)
+      const coreBoost = new Set(["zygote", "webview_zygote", "system_server", "init", "audioserver", "surfaceflinger", "keystore", "netd", "vold", "installd", "cameraserver", "mediacodec", "shell"]);
+      const candidates = Array.from(allReachableIds)
+        .filter(id => !priority.has(id))
+        .sort((a, b) => {{
+          const da = Math.abs(dist.get(a) ?? 9);
+          const db = Math.abs(dist.get(b) ?? 9);
+          if (da !== db) return da - db;
+          const ba = coreBoost.has(a) ? 0 : 1;
+          const bb = coreBoost.has(b) ? 0 : 1;
+          if (ba !== bb) return ba - bb;
+          return a.localeCompare(b);
+        }});
+      for (const id of candidates) {{
+        if (priority.size >= 14) break;
+        priority.add(id);
+      }}
+      keepIds = priority;
+    }}
+
+    const visibleNodes = [];
+    for (const id of keepIds) {{
+      const n = nodeById.get(id);
+      if (n) visibleNodes.push(n);
+    }}
+    const visibleEdges = Array.from(visibleEdgeSet).filter(e => keepIds.has(e.source) && keepIds.has(e.target));
+
+    const scopeBtn = $("btn-scope");
+    if (scopeBtn) {{
+      scopeBtn.className = "btn" + (state.fullGraph ? " active" : "");
+      scopeBtn.textContent = state.fullGraph
+        ? `VIEW: FULL (${{visibleNodes.length}})`
+        : `VIEW: FOCUSED (${{visibleNodes.length}}/${{allReachableIds.size}})`;
+    }}
+
     // Assign column ranks (shift min rank to 0; force target to rightmost column if present)
-    const minDist = Math.min(...Array.from(dist.values()), 0);
+    const keptDists = Array.from(keepIds).map(id => dist.get(id) ?? 0);
+    const minDist = Math.min(...keptDists, 0);
     const colOf = new Map();
     let maxCol = 0;
-    for (const [id, d] of dist.entries()) {{
-      const c = d - minDist;
+    for (const id of keepIds) {{
+      const c = (dist.get(id) ?? 0) - minDist;
       colOf.set(id, c);
       if (c > maxCol) maxCol = c;
     }}
-    // Push non-entry/non-target nodes to the right when they have an incoming edge from the same column
-    // (eliminates awkward vertical arrows like vendor_diag_service -> oem_diag_device)
-    for (let pass = 0; pass < 2; pass++) {{
+    // Push nodes right along active kill-chain & same-column edges so paths flow strictly left-to-right
+    for (let pass = 0; pass < 3; pass++) {{
       for (const e of visibleEdges) {{
-        if (e.source !== state.source && e.target !== state.target) {{
-          const cs = colOf.get(e.source);
-          const ct = colOf.get(e.target);
-          if (cs !== undefined && ct !== undefined && ct <= cs && cs < 2) {{
-            colOf.set(e.target, cs + 1);
-            if (cs + 1 > maxCol) maxCol = cs + 1;
+        if (e.source === state.source || e.source === state.target) continue;
+        const cs = colOf.get(e.source);
+        const ct = colOf.get(e.target);
+        if (cs === undefined || ct === undefined) continue;
+        const isKillEdge = activeEdgeKeys.has(`${{e.source}}->${{e.target}}`);
+        if (ct <= cs && (e.target === state.target || isKillEdge || cs < 2)) {{
+          const nextC = Math.min(cs + 1, 4);
+          if (nextC > ct) {{
+            colOf.set(e.target, nextC);
+            if (nextC > maxCol) maxCol = nextC;
           }}
         }}
       }}
     }}
     if (colOf.has(state.target) && maxCol >= 1) {{
-      const tgtCol = Math.max(maxCol, 2);
+      let tgtCol = Math.max(colOf.get(state.target), maxCol, 2);
+      for (const e of visibleEdges) {{
+        if (e.target === state.target && e.source !== state.target) {{
+          const cs = colOf.get(e.source) ?? 0;
+          if (cs >= tgtCol) tgtCol = Math.min(cs + 1, 4);
+        }}
+      }}
       colOf.set(state.target, tgtCol);
-      maxCol = tgtCol;
+      maxCol = Math.max(maxCol, tgtCol);
     }}
 
     // Group nodes per column, sorting OEM CRITICAL nodes near the top for clean visual hierarchy
@@ -1367,6 +1529,11 @@ def render_workbench_html(
     const formatEdgePill = raw => {{
       let s = String(raw || "");
       s = s.replace(/^android\\.hardware\\.audio\\.core\\./, "");
+      s = s.replace(/^android\\.hardware\\.camera\\.provider\\./, "");
+      s = s.replace(/^android\\.hardware\\.graphics\\.composer3\\./, "");
+      s = s.replace(/^android\\.hardware\\.security\\.keymint\\./, "");
+      s = s.replace(/^android\\.hardware\\.bluetooth\\./, "");
+      s = s.replace(/^android\\.system\\.keystore2\\./, "");
       s = s.replace(/^android\\.hardware\\./, "");
       s = s.replace(/^vendor\\.oem\\.(diag|perf)\\./, "");
       s = s.replace(/^vendor\\.oem\\./, "oem.");
@@ -1656,6 +1823,13 @@ def render_workbench_html(
   $("sel-target").addEventListener("change", e => {{ state.target = e.target.value; refreshAnalysis(true); }});
   $("sel-hops").addEventListener("change", e => {{ state.maxHops = Number(e.target.value); svg.removeAttribute("data-init-vb"); refreshAnalysis(true); }});
   $("btn-prune").addEventListener("click", () => {{ state.prune = !state.prune; refreshAnalysis(false); }});
+  $("btn-scope").addEventListener("click", () => {{
+    state.fullGraph = !state.fullGraph;
+    state.positions = {{}};
+    svg.removeAttribute("data-init-vb");
+    renderGraphSVG(getSnap());
+    fitToView();
+  }});
   $("search-box").addEventListener("input", e => {{ state.filterText = e.target.value; renderGraphSVG(getSnap()); }});
 
   $("btn-zoom-in").onclick = () => {{ state.viewBox.w *= 0.85; state.viewBox.h *= 0.85; applyViewBox(); }};
@@ -1683,13 +1857,38 @@ def render_workbench_html(
     $("btn-toggle-dock").textContent = state.dockOpen ? "HIDE" : "SHOW";
   }};
 
-  // Upload / Custom Policy Modal (Live API + 100% Client-Side Browser Parser!)
+  // Upload & Usage Modals (Live API + 100% Client-Side Browser Parser!)
   const openModal = () => {{ $("upload-err").style.display = "none"; $("upload-modal").classList.add("open"); }};
   const closeModal = () => $("upload-modal").classList.remove("open");
+  const openUsage = () => $("usage-modal").classList.add("open");
+  const closeUsage = () => $("usage-modal").classList.remove("open");
   $("btn-upload").onclick = openModal;
   $("btn-close-modal").onclick = closeModal;
   $("btn-cancel-modal").onclick = closeModal;
-  window.addEventListener("keydown", e => {{ if (e.key === "Escape") closeModal(); }});
+  $("btn-usage").onclick = openUsage;
+  $("btn-close-usage").onclick = closeUsage;
+  $("btn-done-usage").onclick = closeUsage;
+  $("upload-modal").addEventListener("click", e => {{ if (e.target === $("upload-modal")) closeModal(); }});
+  $("usage-modal").addEventListener("click", e => {{ if (e.target === $("usage-modal")) closeUsage(); }});
+  window.addEventListener("keydown", e => {{ if (e.key === "Escape") {{ closeModal(); closeUsage(); }} }});
+
+  document.querySelectorAll("[data-preset]").forEach(btn => {{
+    btn.onclick = () => {{
+      const [src, tgt, hops] = btn.dataset.preset.split("|");
+      const snap = getSnap();
+      if (snap && snap.domains) {{
+        if (snap.domains.includes(src)) state.source = src;
+        if (snap.domains.includes(tgt)) state.target = tgt;
+      }} else {{
+        state.source = src; state.target = tgt;
+      }}
+      state.maxHops = Number(hops) || 3;
+      state.activePathIdx = -1;
+      closeUsage();
+      svg.removeAttribute("data-init-vb");
+      refreshAnalysis(true);
+    }};
+  }});
 
   function parsePolicyClientSide(name, policyText, contextsText) {{
     const domains = new Set();

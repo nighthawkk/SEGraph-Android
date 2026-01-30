@@ -1081,6 +1081,2456 @@
         }
       ],
       "blocked_syscalls": []
+    },
+    {
+      "domain": "kernel",
+      "pid": 2,
+      "uid": 0,
+      "gid": 0,
+      "user_name": "root",
+      "groups": [
+        0
+      ],
+      "cap_eff": "0x000001ffffffffff",
+      "cap_names": [
+        "CAP_SYS_ADMIN",
+        "CAP_DAC_OVERRIDE",
+        "CAP_SYS_RAWIO"
+      ],
+      "seccomp_mode": 0,
+      "seccomp_profile": "SECCOMP_FILTER_NONE",
+      "mount_namespace_id": "mnt:[4026531840]",
+      "mounts": [
+        {
+          "mount_point": "/",
+          "fs_type": "ext4",
+          "options": [
+            "ro",
+            "seclabel"
+          ],
+          "source_dev": "/dev/block/dm-0",
+          "is_writable": false
+        },
+        {
+          "mount_point": "/dev",
+          "fs_type": "tmpfs",
+          "options": [
+            "rw",
+            "nosuid",
+            "seclabel"
+          ],
+          "source_dev": "tmpfs",
+          "is_writable": true
+        },
+        {
+          "mount_point": "/dev/binderfs",
+          "fs_type": "binder",
+          "options": [
+            "rw"
+          ],
+          "source_dev": "binder",
+          "is_writable": true
+        },
+        {
+          "mount_point": "/dev/socket",
+          "fs_type": "tmpfs",
+          "options": [
+            "rw",
+            "seclabel"
+          ],
+          "source_dev": "tmpfs",
+          "is_writable": true
+        },
+        {
+          "mount_point": "/data",
+          "fs_type": "f2fs",
+          "options": [
+            "rw",
+            "nosuid",
+            "nodev",
+            "seclabel"
+          ],
+          "source_dev": "/dev/block/dm-5",
+          "is_writable": true
+        },
+        {
+          "mount_point": "/vendor",
+          "fs_type": "ext4",
+          "options": [
+            "ro",
+            "seclabel"
+          ],
+          "source_dev": "/dev/block/dm-2",
+          "is_writable": false
+        },
+        {
+          "mount_point": "/mnt/vendor/persist",
+          "fs_type": "ext4",
+          "options": [
+            "rw",
+            "nosuid",
+            "nodev",
+            "seclabel"
+          ],
+          "source_dev": "/dev/block/by-name/persist",
+          "is_writable": true
+        }
+      ],
+      "blocked_syscalls": []
+    },
+    {
+      "domain": "ueventd",
+      "pid": 312,
+      "uid": 0,
+      "gid": 0,
+      "user_name": "root",
+      "groups": [
+        0
+      ],
+      "cap_eff": "0x0000000008000003",
+      "cap_names": [
+        "CAP_MKNOD",
+        "CAP_DAC_OVERRIDE",
+        "CAP_CHOWN"
+      ],
+      "seccomp_mode": 0,
+      "seccomp_profile": "SECCOMP_FILTER_NONE",
+      "mount_namespace_id": "mnt:[4026531840]",
+      "mounts": [
+        {
+          "mount_point": "/",
+          "fs_type": "ext4",
+          "options": [
+            "ro",
+            "seclabel"
+          ],
+          "source_dev": "/dev/block/dm-0",
+          "is_writable": false
+        },
+        {
+          "mount_point": "/dev",
+          "fs_type": "tmpfs",
+          "options": [
+            "rw",
+            "nosuid",
+            "seclabel"
+          ],
+          "source_dev": "tmpfs",
+          "is_writable": true
+        },
+        {
+          "mount_point": "/dev/binderfs",
+          "fs_type": "binder",
+          "options": [
+            "rw"
+          ],
+          "source_dev": "binder",
+          "is_writable": true
+        },
+        {
+          "mount_point": "/dev/socket",
+          "fs_type": "tmpfs",
+          "options": [
+            "rw",
+            "seclabel"
+          ],
+          "source_dev": "tmpfs",
+          "is_writable": true
+        },
+        {
+          "mount_point": "/data",
+          "fs_type": "f2fs",
+          "options": [
+            "rw",
+            "nosuid",
+            "nodev",
+            "seclabel"
+          ],
+          "source_dev": "/dev/block/dm-5",
+          "is_writable": true
+        },
+        {
+          "mount_point": "/vendor",
+          "fs_type": "ext4",
+          "options": [
+            "ro",
+            "seclabel"
+          ],
+          "source_dev": "/dev/block/dm-2",
+          "is_writable": false
+        },
+        {
+          "mount_point": "/mnt/vendor/persist",
+          "fs_type": "ext4",
+          "options": [
+            "rw",
+            "nosuid",
+            "nodev",
+            "seclabel"
+          ],
+          "source_dev": "/dev/block/by-name/persist",
+          "is_writable": true
+        }
+      ],
+      "blocked_syscalls": []
+    },
+    {
+      "domain": "zygote",
+      "pid": 612,
+      "uid": 0,
+      "gid": 0,
+      "user_name": "root",
+      "groups": [
+        0,
+        1000
+      ],
+      "cap_eff": "0x00000000002001c2",
+      "cap_names": [
+        "CAP_SETUID",
+        "CAP_SETGID",
+        "CAP_SYS_ADMIN",
+        "CAP_DAC_OVERRIDE",
+        "CAP_SETPCAP"
+      ],
+      "seccomp_mode": 0,
+      "seccomp_profile": "SECCOMP_FILTER_NONE",
+      "mount_namespace_id": "mnt:[4026531840]",
+      "mounts": [
+        {
+          "mount_point": "/",
+          "fs_type": "ext4",
+          "options": [
+            "ro",
+            "seclabel"
+          ],
+          "source_dev": "/dev/block/dm-0",
+          "is_writable": false
+        },
+        {
+          "mount_point": "/dev",
+          "fs_type": "tmpfs",
+          "options": [
+            "rw",
+            "nosuid",
+            "seclabel"
+          ],
+          "source_dev": "tmpfs",
+          "is_writable": true
+        },
+        {
+          "mount_point": "/dev/binderfs",
+          "fs_type": "binder",
+          "options": [
+            "rw"
+          ],
+          "source_dev": "binder",
+          "is_writable": true
+        },
+        {
+          "mount_point": "/dev/socket",
+          "fs_type": "tmpfs",
+          "options": [
+            "rw",
+            "seclabel"
+          ],
+          "source_dev": "tmpfs",
+          "is_writable": true
+        },
+        {
+          "mount_point": "/data",
+          "fs_type": "f2fs",
+          "options": [
+            "rw",
+            "nosuid",
+            "nodev",
+            "seclabel"
+          ],
+          "source_dev": "/dev/block/dm-5",
+          "is_writable": true
+        },
+        {
+          "mount_point": "/vendor",
+          "fs_type": "ext4",
+          "options": [
+            "ro",
+            "seclabel"
+          ],
+          "source_dev": "/dev/block/dm-2",
+          "is_writable": false
+        },
+        {
+          "mount_point": "/mnt/vendor/persist",
+          "fs_type": "ext4",
+          "options": [
+            "rw",
+            "nosuid",
+            "nodev",
+            "seclabel"
+          ],
+          "source_dev": "/dev/block/by-name/persist",
+          "is_writable": true
+        }
+      ],
+      "blocked_syscalls": []
+    },
+    {
+      "domain": "app_zygote",
+      "pid": 3010,
+      "uid": 10990,
+      "gid": 10990,
+      "user_name": "u0_a990_z",
+      "groups": [
+        10990
+      ],
+      "cap_eff": "0x00000000000000c0",
+      "cap_names": [
+        "CAP_SETUID",
+        "CAP_SETGID"
+      ],
+      "seccomp_mode": 2,
+      "seccomp_profile": "SECCOMP_FILTER_APP_ZYGOTE",
+      "mount_namespace_id": "mnt:[4026532210]",
+      "mounts": [
+        {
+          "mount_point": "/",
+          "fs_type": "ext4",
+          "options": [
+            "ro",
+            "seclabel"
+          ],
+          "source_dev": "/dev/block/dm-0",
+          "is_writable": false
+        },
+        {
+          "mount_point": "/dev",
+          "fs_type": "tmpfs",
+          "options": [
+            "rw",
+            "nosuid",
+            "seclabel"
+          ],
+          "source_dev": "tmpfs",
+          "is_writable": true
+        },
+        {
+          "mount_point": "/dev/binderfs",
+          "fs_type": "binder",
+          "options": [
+            "rw"
+          ],
+          "source_dev": "binder",
+          "is_writable": true
+        },
+        {
+          "mount_point": "/dev/socket",
+          "fs_type": "tmpfs",
+          "options": [
+            "rw",
+            "seclabel"
+          ],
+          "source_dev": "tmpfs",
+          "is_writable": true
+        },
+        {
+          "mount_point": "/data",
+          "fs_type": "f2fs",
+          "options": [
+            "rw",
+            "nosuid",
+            "nodev",
+            "seclabel"
+          ],
+          "source_dev": "/dev/block/dm-5",
+          "is_writable": true
+        }
+      ],
+      "blocked_syscalls": [
+        "ptrace",
+        "bpf",
+        "mount",
+        "kexec_load"
+      ]
+    },
+    {
+      "domain": "priv_app",
+      "pid": 13200,
+      "uid": 10120,
+      "gid": 10120,
+      "user_name": "u0_a120",
+      "groups": [
+        10120,
+        3003
+      ],
+      "cap_eff": "0x0000000000000000",
+      "cap_names": [],
+      "seccomp_mode": 2,
+      "seccomp_profile": "SECCOMP_FILTER_APP",
+      "mount_namespace_id": "mnt:[4026532820]",
+      "mounts": [
+        {
+          "mount_point": "/",
+          "fs_type": "ext4",
+          "options": [
+            "ro",
+            "seclabel"
+          ],
+          "source_dev": "/dev/block/dm-0",
+          "is_writable": false
+        },
+        {
+          "mount_point": "/dev",
+          "fs_type": "tmpfs",
+          "options": [
+            "rw",
+            "nosuid",
+            "seclabel"
+          ],
+          "source_dev": "tmpfs",
+          "is_writable": true
+        },
+        {
+          "mount_point": "/dev/binderfs",
+          "fs_type": "binder",
+          "options": [
+            "rw"
+          ],
+          "source_dev": "binder",
+          "is_writable": true
+        },
+        {
+          "mount_point": "/dev/socket",
+          "fs_type": "tmpfs",
+          "options": [
+            "rw",
+            "seclabel"
+          ],
+          "source_dev": "tmpfs",
+          "is_writable": true
+        },
+        {
+          "mount_point": "/data",
+          "fs_type": "f2fs",
+          "options": [
+            "rw",
+            "nosuid",
+            "nodev",
+            "seclabel"
+          ],
+          "source_dev": "/dev/block/dm-5",
+          "is_writable": true
+        }
+      ],
+      "blocked_syscalls": [
+        "ptrace",
+        "bpf",
+        "mount",
+        "kexec_load",
+        "init_module"
+      ]
+    },
+    {
+      "domain": "platform_app",
+      "pid": 12450,
+      "uid": 10050,
+      "gid": 10050,
+      "user_name": "u0_a50",
+      "groups": [
+        10050,
+        3003
+      ],
+      "cap_eff": "0x0000000000000000",
+      "cap_names": [],
+      "seccomp_mode": 2,
+      "seccomp_profile": "SECCOMP_FILTER_APP",
+      "mount_namespace_id": "mnt:[4026532800]",
+      "mounts": [
+        {
+          "mount_point": "/",
+          "fs_type": "ext4",
+          "options": [
+            "ro",
+            "seclabel"
+          ],
+          "source_dev": "/dev/block/dm-0",
+          "is_writable": false
+        },
+        {
+          "mount_point": "/dev",
+          "fs_type": "tmpfs",
+          "options": [
+            "rw",
+            "nosuid",
+            "seclabel"
+          ],
+          "source_dev": "tmpfs",
+          "is_writable": true
+        },
+        {
+          "mount_point": "/dev/binderfs",
+          "fs_type": "binder",
+          "options": [
+            "rw"
+          ],
+          "source_dev": "binder",
+          "is_writable": true
+        },
+        {
+          "mount_point": "/dev/socket",
+          "fs_type": "tmpfs",
+          "options": [
+            "rw",
+            "seclabel"
+          ],
+          "source_dev": "tmpfs",
+          "is_writable": true
+        },
+        {
+          "mount_point": "/data",
+          "fs_type": "f2fs",
+          "options": [
+            "rw",
+            "nosuid",
+            "nodev",
+            "seclabel"
+          ],
+          "source_dev": "/dev/block/dm-5",
+          "is_writable": true
+        }
+      ],
+      "blocked_syscalls": [
+        "ptrace",
+        "bpf",
+        "mount",
+        "kexec_load",
+        "init_module"
+      ]
+    },
+    {
+      "domain": "system_app",
+      "pid": 5120,
+      "uid": 1000,
+      "gid": 1000,
+      "user_name": "system",
+      "groups": [
+        1000,
+        3003,
+        1007
+      ],
+      "cap_eff": "0x0000000000000000",
+      "cap_names": [],
+      "seccomp_mode": 2,
+      "seccomp_profile": "SECCOMP_FILTER_SYSTEM",
+      "mount_namespace_id": "mnt:[4026531840]",
+      "mounts": [
+        {
+          "mount_point": "/",
+          "fs_type": "ext4",
+          "options": [
+            "ro",
+            "seclabel"
+          ],
+          "source_dev": "/dev/block/dm-0",
+          "is_writable": false
+        },
+        {
+          "mount_point": "/dev",
+          "fs_type": "tmpfs",
+          "options": [
+            "rw",
+            "nosuid",
+            "seclabel"
+          ],
+          "source_dev": "tmpfs",
+          "is_writable": true
+        },
+        {
+          "mount_point": "/dev/binderfs",
+          "fs_type": "binder",
+          "options": [
+            "rw"
+          ],
+          "source_dev": "binder",
+          "is_writable": true
+        },
+        {
+          "mount_point": "/dev/socket",
+          "fs_type": "tmpfs",
+          "options": [
+            "rw",
+            "seclabel"
+          ],
+          "source_dev": "tmpfs",
+          "is_writable": true
+        },
+        {
+          "mount_point": "/data",
+          "fs_type": "f2fs",
+          "options": [
+            "rw",
+            "nosuid",
+            "nodev",
+            "seclabel"
+          ],
+          "source_dev": "/dev/block/dm-5",
+          "is_writable": true
+        },
+        {
+          "mount_point": "/vendor",
+          "fs_type": "ext4",
+          "options": [
+            "ro",
+            "seclabel"
+          ],
+          "source_dev": "/dev/block/dm-2",
+          "is_writable": false
+        },
+        {
+          "mount_point": "/mnt/vendor/persist",
+          "fs_type": "ext4",
+          "options": [
+            "rw",
+            "nosuid",
+            "nodev",
+            "seclabel"
+          ],
+          "source_dev": "/dev/block/by-name/persist",
+          "is_writable": true
+        }
+      ],
+      "blocked_syscalls": [
+        "kexec_load",
+        "init_module"
+      ]
+    },
+    {
+      "domain": "shell",
+      "pid": 19410,
+      "uid": 2000,
+      "gid": 2000,
+      "user_name": "shell",
+      "groups": [
+        2000,
+        1007,
+        3003,
+        1011
+      ],
+      "cap_eff": "0x0000000000000000",
+      "cap_names": [],
+      "seccomp_mode": 2,
+      "seccomp_profile": "SECCOMP_FILTER_SYSTEM",
+      "mount_namespace_id": "mnt:[4026531840]",
+      "mounts": [
+        {
+          "mount_point": "/",
+          "fs_type": "ext4",
+          "options": [
+            "ro",
+            "seclabel"
+          ],
+          "source_dev": "/dev/block/dm-0",
+          "is_writable": false
+        },
+        {
+          "mount_point": "/dev",
+          "fs_type": "tmpfs",
+          "options": [
+            "rw",
+            "nosuid",
+            "seclabel"
+          ],
+          "source_dev": "tmpfs",
+          "is_writable": true
+        },
+        {
+          "mount_point": "/dev/binderfs",
+          "fs_type": "binder",
+          "options": [
+            "rw"
+          ],
+          "source_dev": "binder",
+          "is_writable": true
+        },
+        {
+          "mount_point": "/dev/socket",
+          "fs_type": "tmpfs",
+          "options": [
+            "rw",
+            "seclabel"
+          ],
+          "source_dev": "tmpfs",
+          "is_writable": true
+        },
+        {
+          "mount_point": "/data",
+          "fs_type": "f2fs",
+          "options": [
+            "rw",
+            "nosuid",
+            "nodev",
+            "seclabel"
+          ],
+          "source_dev": "/dev/block/dm-5",
+          "is_writable": true
+        },
+        {
+          "mount_point": "/vendor",
+          "fs_type": "ext4",
+          "options": [
+            "ro",
+            "seclabel"
+          ],
+          "source_dev": "/dev/block/dm-2",
+          "is_writable": false
+        },
+        {
+          "mount_point": "/mnt/vendor/persist",
+          "fs_type": "ext4",
+          "options": [
+            "rw",
+            "nosuid",
+            "nodev",
+            "seclabel"
+          ],
+          "source_dev": "/dev/block/by-name/persist",
+          "is_writable": true
+        }
+      ],
+      "blocked_syscalls": [
+        "kexec_load",
+        "init_module"
+      ]
+    },
+    {
+      "domain": "adbd",
+      "pid": 1420,
+      "uid": 2000,
+      "gid": 2000,
+      "user_name": "shell",
+      "groups": [
+        2000,
+        1011,
+        1007,
+        3003
+      ],
+      "cap_eff": "0x00000000000000c0",
+      "cap_names": [
+        "CAP_SETUID",
+        "CAP_SETGID"
+      ],
+      "seccomp_mode": 0,
+      "seccomp_profile": "SECCOMP_FILTER_NONE",
+      "mount_namespace_id": "mnt:[4026531840]",
+      "mounts": [
+        {
+          "mount_point": "/",
+          "fs_type": "ext4",
+          "options": [
+            "ro",
+            "seclabel"
+          ],
+          "source_dev": "/dev/block/dm-0",
+          "is_writable": false
+        },
+        {
+          "mount_point": "/dev",
+          "fs_type": "tmpfs",
+          "options": [
+            "rw",
+            "nosuid",
+            "seclabel"
+          ],
+          "source_dev": "tmpfs",
+          "is_writable": true
+        },
+        {
+          "mount_point": "/dev/binderfs",
+          "fs_type": "binder",
+          "options": [
+            "rw"
+          ],
+          "source_dev": "binder",
+          "is_writable": true
+        },
+        {
+          "mount_point": "/dev/socket",
+          "fs_type": "tmpfs",
+          "options": [
+            "rw",
+            "seclabel"
+          ],
+          "source_dev": "tmpfs",
+          "is_writable": true
+        },
+        {
+          "mount_point": "/data",
+          "fs_type": "f2fs",
+          "options": [
+            "rw",
+            "nosuid",
+            "nodev",
+            "seclabel"
+          ],
+          "source_dev": "/dev/block/dm-5",
+          "is_writable": true
+        },
+        {
+          "mount_point": "/vendor",
+          "fs_type": "ext4",
+          "options": [
+            "ro",
+            "seclabel"
+          ],
+          "source_dev": "/dev/block/dm-2",
+          "is_writable": false
+        },
+        {
+          "mount_point": "/mnt/vendor/persist",
+          "fs_type": "ext4",
+          "options": [
+            "rw",
+            "nosuid",
+            "nodev",
+            "seclabel"
+          ],
+          "source_dev": "/dev/block/by-name/persist",
+          "is_writable": true
+        }
+      ],
+      "blocked_syscalls": []
+    },
+    {
+      "domain": "mediaserver",
+      "pid": 1190,
+      "uid": 1013,
+      "gid": 1013,
+      "user_name": "media",
+      "groups": [
+        1013,
+        1005,
+        1006,
+        1019,
+        3003
+      ],
+      "cap_eff": "0x0000000000000000",
+      "cap_names": [],
+      "seccomp_mode": 2,
+      "seccomp_profile": "SECCOMP_FILTER_MEDIA",
+      "mount_namespace_id": "mnt:[4026531840]",
+      "mounts": [
+        {
+          "mount_point": "/",
+          "fs_type": "ext4",
+          "options": [
+            "ro",
+            "seclabel"
+          ],
+          "source_dev": "/dev/block/dm-0",
+          "is_writable": false
+        },
+        {
+          "mount_point": "/dev",
+          "fs_type": "tmpfs",
+          "options": [
+            "rw",
+            "nosuid",
+            "seclabel"
+          ],
+          "source_dev": "tmpfs",
+          "is_writable": true
+        },
+        {
+          "mount_point": "/dev/binderfs",
+          "fs_type": "binder",
+          "options": [
+            "rw"
+          ],
+          "source_dev": "binder",
+          "is_writable": true
+        },
+        {
+          "mount_point": "/dev/socket",
+          "fs_type": "tmpfs",
+          "options": [
+            "rw",
+            "seclabel"
+          ],
+          "source_dev": "tmpfs",
+          "is_writable": true
+        },
+        {
+          "mount_point": "/data",
+          "fs_type": "f2fs",
+          "options": [
+            "rw",
+            "nosuid",
+            "nodev",
+            "seclabel"
+          ],
+          "source_dev": "/dev/block/dm-5",
+          "is_writable": true
+        },
+        {
+          "mount_point": "/vendor",
+          "fs_type": "ext4",
+          "options": [
+            "ro",
+            "seclabel"
+          ],
+          "source_dev": "/dev/block/dm-2",
+          "is_writable": false
+        },
+        {
+          "mount_point": "/mnt/vendor/persist",
+          "fs_type": "ext4",
+          "options": [
+            "rw",
+            "nosuid",
+            "nodev",
+            "seclabel"
+          ],
+          "source_dev": "/dev/block/by-name/persist",
+          "is_writable": true
+        }
+      ],
+      "blocked_syscalls": [
+        "ptrace",
+        "kexec_load",
+        "init_module",
+        "bpf"
+      ]
+    },
+    {
+      "domain": "cameraserver",
+      "pid": 1210,
+      "uid": 1047,
+      "gid": 1006,
+      "user_name": "cameraserver",
+      "groups": [
+        1006,
+        1005,
+        1013,
+        1003
+      ],
+      "cap_eff": "0x0000000000800000",
+      "cap_names": [
+        "CAP_SYS_NICE"
+      ],
+      "seccomp_mode": 2,
+      "seccomp_profile": "SECCOMP_FILTER_SYSTEM",
+      "mount_namespace_id": "mnt:[4026531840]",
+      "mounts": [
+        {
+          "mount_point": "/",
+          "fs_type": "ext4",
+          "options": [
+            "ro",
+            "seclabel"
+          ],
+          "source_dev": "/dev/block/dm-0",
+          "is_writable": false
+        },
+        {
+          "mount_point": "/dev",
+          "fs_type": "tmpfs",
+          "options": [
+            "rw",
+            "nosuid",
+            "seclabel"
+          ],
+          "source_dev": "tmpfs",
+          "is_writable": true
+        },
+        {
+          "mount_point": "/dev/binderfs",
+          "fs_type": "binder",
+          "options": [
+            "rw"
+          ],
+          "source_dev": "binder",
+          "is_writable": true
+        },
+        {
+          "mount_point": "/dev/socket",
+          "fs_type": "tmpfs",
+          "options": [
+            "rw",
+            "seclabel"
+          ],
+          "source_dev": "tmpfs",
+          "is_writable": true
+        },
+        {
+          "mount_point": "/data",
+          "fs_type": "f2fs",
+          "options": [
+            "rw",
+            "nosuid",
+            "nodev",
+            "seclabel"
+          ],
+          "source_dev": "/dev/block/dm-5",
+          "is_writable": true
+        },
+        {
+          "mount_point": "/vendor",
+          "fs_type": "ext4",
+          "options": [
+            "ro",
+            "seclabel"
+          ],
+          "source_dev": "/dev/block/dm-2",
+          "is_writable": false
+        },
+        {
+          "mount_point": "/mnt/vendor/persist",
+          "fs_type": "ext4",
+          "options": [
+            "rw",
+            "nosuid",
+            "nodev",
+            "seclabel"
+          ],
+          "source_dev": "/dev/block/by-name/persist",
+          "is_writable": true
+        }
+      ],
+      "blocked_syscalls": [
+        "kexec_load",
+        "init_module",
+        "bpf"
+      ]
+    },
+    {
+      "domain": "hal_camera_default",
+      "pid": 1012,
+      "uid": 1047,
+      "gid": 1006,
+      "user_name": "cameraserver",
+      "groups": [
+        1006,
+        1003,
+        1000
+      ],
+      "cap_eff": "0x0000000000800000",
+      "cap_names": [
+        "CAP_SYS_NICE"
+      ],
+      "seccomp_mode": 2,
+      "seccomp_profile": "SECCOMP_FILTER_VENDOR_HAL",
+      "mount_namespace_id": "mnt:[4026531840]",
+      "mounts": [
+        {
+          "mount_point": "/",
+          "fs_type": "ext4",
+          "options": [
+            "ro",
+            "seclabel"
+          ],
+          "source_dev": "/dev/block/dm-0",
+          "is_writable": false
+        },
+        {
+          "mount_point": "/dev",
+          "fs_type": "tmpfs",
+          "options": [
+            "rw",
+            "nosuid",
+            "seclabel"
+          ],
+          "source_dev": "tmpfs",
+          "is_writable": true
+        },
+        {
+          "mount_point": "/dev/binderfs",
+          "fs_type": "binder",
+          "options": [
+            "rw"
+          ],
+          "source_dev": "binder",
+          "is_writable": true
+        },
+        {
+          "mount_point": "/dev/socket",
+          "fs_type": "tmpfs",
+          "options": [
+            "rw",
+            "seclabel"
+          ],
+          "source_dev": "tmpfs",
+          "is_writable": true
+        },
+        {
+          "mount_point": "/data",
+          "fs_type": "f2fs",
+          "options": [
+            "rw",
+            "nosuid",
+            "nodev",
+            "seclabel"
+          ],
+          "source_dev": "/dev/block/dm-5",
+          "is_writable": true
+        },
+        {
+          "mount_point": "/vendor",
+          "fs_type": "ext4",
+          "options": [
+            "ro",
+            "seclabel"
+          ],
+          "source_dev": "/dev/block/dm-2",
+          "is_writable": false
+        },
+        {
+          "mount_point": "/mnt/vendor/persist",
+          "fs_type": "ext4",
+          "options": [
+            "rw",
+            "nosuid",
+            "nodev",
+            "seclabel"
+          ],
+          "source_dev": "/dev/block/by-name/persist",
+          "is_writable": true
+        }
+      ],
+      "blocked_syscalls": [
+        "kexec_load",
+        "init_module"
+      ]
+    },
+    {
+      "domain": "hal_graphics_composer_default",
+      "pid": 1020,
+      "uid": 1000,
+      "gid": 1003,
+      "user_name": "system",
+      "groups": [
+        1003,
+        1000
+      ],
+      "cap_eff": "0x0000000000800000",
+      "cap_names": [
+        "CAP_SYS_NICE"
+      ],
+      "seccomp_mode": 2,
+      "seccomp_profile": "SECCOMP_FILTER_VENDOR_HAL",
+      "mount_namespace_id": "mnt:[4026531840]",
+      "mounts": [
+        {
+          "mount_point": "/",
+          "fs_type": "ext4",
+          "options": [
+            "ro",
+            "seclabel"
+          ],
+          "source_dev": "/dev/block/dm-0",
+          "is_writable": false
+        },
+        {
+          "mount_point": "/dev",
+          "fs_type": "tmpfs",
+          "options": [
+            "rw",
+            "nosuid",
+            "seclabel"
+          ],
+          "source_dev": "tmpfs",
+          "is_writable": true
+        },
+        {
+          "mount_point": "/dev/binderfs",
+          "fs_type": "binder",
+          "options": [
+            "rw"
+          ],
+          "source_dev": "binder",
+          "is_writable": true
+        },
+        {
+          "mount_point": "/dev/socket",
+          "fs_type": "tmpfs",
+          "options": [
+            "rw",
+            "seclabel"
+          ],
+          "source_dev": "tmpfs",
+          "is_writable": true
+        },
+        {
+          "mount_point": "/data",
+          "fs_type": "f2fs",
+          "options": [
+            "rw",
+            "nosuid",
+            "nodev",
+            "seclabel"
+          ],
+          "source_dev": "/dev/block/dm-5",
+          "is_writable": true
+        },
+        {
+          "mount_point": "/vendor",
+          "fs_type": "ext4",
+          "options": [
+            "ro",
+            "seclabel"
+          ],
+          "source_dev": "/dev/block/dm-2",
+          "is_writable": false
+        },
+        {
+          "mount_point": "/mnt/vendor/persist",
+          "fs_type": "ext4",
+          "options": [
+            "rw",
+            "nosuid",
+            "nodev",
+            "seclabel"
+          ],
+          "source_dev": "/dev/block/by-name/persist",
+          "is_writable": true
+        }
+      ],
+      "blocked_syscalls": [
+        "kexec_load",
+        "init_module"
+      ]
+    },
+    {
+      "domain": "hal_keymint_default",
+      "pid": 960,
+      "uid": 1017,
+      "gid": 1017,
+      "user_name": "keystore",
+      "groups": [
+        1017
+      ],
+      "cap_eff": "0x0000000000000000",
+      "cap_names": [],
+      "seccomp_mode": 2,
+      "seccomp_profile": "SECCOMP_FILTER_VENDOR_HAL",
+      "mount_namespace_id": "mnt:[4026531840]",
+      "mounts": [
+        {
+          "mount_point": "/",
+          "fs_type": "ext4",
+          "options": [
+            "ro",
+            "seclabel"
+          ],
+          "source_dev": "/dev/block/dm-0",
+          "is_writable": false
+        },
+        {
+          "mount_point": "/dev",
+          "fs_type": "tmpfs",
+          "options": [
+            "rw",
+            "nosuid",
+            "seclabel"
+          ],
+          "source_dev": "tmpfs",
+          "is_writable": true
+        },
+        {
+          "mount_point": "/dev/binderfs",
+          "fs_type": "binder",
+          "options": [
+            "rw"
+          ],
+          "source_dev": "binder",
+          "is_writable": true
+        },
+        {
+          "mount_point": "/dev/socket",
+          "fs_type": "tmpfs",
+          "options": [
+            "rw",
+            "seclabel"
+          ],
+          "source_dev": "tmpfs",
+          "is_writable": true
+        },
+        {
+          "mount_point": "/data",
+          "fs_type": "f2fs",
+          "options": [
+            "rw",
+            "nosuid",
+            "nodev",
+            "seclabel"
+          ],
+          "source_dev": "/dev/block/dm-5",
+          "is_writable": true
+        },
+        {
+          "mount_point": "/vendor",
+          "fs_type": "ext4",
+          "options": [
+            "ro",
+            "seclabel"
+          ],
+          "source_dev": "/dev/block/dm-2",
+          "is_writable": false
+        },
+        {
+          "mount_point": "/mnt/vendor/persist",
+          "fs_type": "ext4",
+          "options": [
+            "rw",
+            "nosuid",
+            "nodev",
+            "seclabel"
+          ],
+          "source_dev": "/dev/block/by-name/persist",
+          "is_writable": true
+        }
+      ],
+      "blocked_syscalls": [
+        "kexec_load",
+        "init_module"
+      ]
+    },
+    {
+      "domain": "hal_bluetooth_default",
+      "pid": 1035,
+      "uid": 1002,
+      "gid": 1002,
+      "user_name": "bluetooth",
+      "groups": [
+        1002,
+        1000
+      ],
+      "cap_eff": "0x0000000000800000",
+      "cap_names": [
+        "CAP_SYS_NICE"
+      ],
+      "seccomp_mode": 2,
+      "seccomp_profile": "SECCOMP_FILTER_VENDOR_HAL",
+      "mount_namespace_id": "mnt:[4026531840]",
+      "mounts": [
+        {
+          "mount_point": "/",
+          "fs_type": "ext4",
+          "options": [
+            "ro",
+            "seclabel"
+          ],
+          "source_dev": "/dev/block/dm-0",
+          "is_writable": false
+        },
+        {
+          "mount_point": "/dev",
+          "fs_type": "tmpfs",
+          "options": [
+            "rw",
+            "nosuid",
+            "seclabel"
+          ],
+          "source_dev": "tmpfs",
+          "is_writable": true
+        },
+        {
+          "mount_point": "/dev/binderfs",
+          "fs_type": "binder",
+          "options": [
+            "rw"
+          ],
+          "source_dev": "binder",
+          "is_writable": true
+        },
+        {
+          "mount_point": "/dev/socket",
+          "fs_type": "tmpfs",
+          "options": [
+            "rw",
+            "seclabel"
+          ],
+          "source_dev": "tmpfs",
+          "is_writable": true
+        },
+        {
+          "mount_point": "/data",
+          "fs_type": "f2fs",
+          "options": [
+            "rw",
+            "nosuid",
+            "nodev",
+            "seclabel"
+          ],
+          "source_dev": "/dev/block/dm-5",
+          "is_writable": true
+        },
+        {
+          "mount_point": "/vendor",
+          "fs_type": "ext4",
+          "options": [
+            "ro",
+            "seclabel"
+          ],
+          "source_dev": "/dev/block/dm-2",
+          "is_writable": false
+        },
+        {
+          "mount_point": "/mnt/vendor/persist",
+          "fs_type": "ext4",
+          "options": [
+            "rw",
+            "nosuid",
+            "nodev",
+            "seclabel"
+          ],
+          "source_dev": "/dev/block/by-name/persist",
+          "is_writable": true
+        }
+      ],
+      "blocked_syscalls": [
+        "kexec_load",
+        "init_module"
+      ]
+    },
+    {
+      "domain": "keystore",
+      "pid": 890,
+      "uid": 1017,
+      "gid": 1017,
+      "user_name": "keystore",
+      "groups": [
+        1017
+      ],
+      "cap_eff": "0x0000000000000000",
+      "cap_names": [],
+      "seccomp_mode": 2,
+      "seccomp_profile": "SECCOMP_FILTER_SYSTEM",
+      "mount_namespace_id": "mnt:[4026531840]",
+      "mounts": [
+        {
+          "mount_point": "/",
+          "fs_type": "ext4",
+          "options": [
+            "ro",
+            "seclabel"
+          ],
+          "source_dev": "/dev/block/dm-0",
+          "is_writable": false
+        },
+        {
+          "mount_point": "/dev",
+          "fs_type": "tmpfs",
+          "options": [
+            "rw",
+            "nosuid",
+            "seclabel"
+          ],
+          "source_dev": "tmpfs",
+          "is_writable": true
+        },
+        {
+          "mount_point": "/dev/binderfs",
+          "fs_type": "binder",
+          "options": [
+            "rw"
+          ],
+          "source_dev": "binder",
+          "is_writable": true
+        },
+        {
+          "mount_point": "/dev/socket",
+          "fs_type": "tmpfs",
+          "options": [
+            "rw",
+            "seclabel"
+          ],
+          "source_dev": "tmpfs",
+          "is_writable": true
+        },
+        {
+          "mount_point": "/data",
+          "fs_type": "f2fs",
+          "options": [
+            "rw",
+            "nosuid",
+            "nodev",
+            "seclabel"
+          ],
+          "source_dev": "/dev/block/dm-5",
+          "is_writable": true
+        },
+        {
+          "mount_point": "/vendor",
+          "fs_type": "ext4",
+          "options": [
+            "ro",
+            "seclabel"
+          ],
+          "source_dev": "/dev/block/dm-2",
+          "is_writable": false
+        },
+        {
+          "mount_point": "/mnt/vendor/persist",
+          "fs_type": "ext4",
+          "options": [
+            "rw",
+            "nosuid",
+            "nodev",
+            "seclabel"
+          ],
+          "source_dev": "/dev/block/by-name/persist",
+          "is_writable": true
+        }
+      ],
+      "blocked_syscalls": [
+        "kexec_load",
+        "init_module",
+        "bpf"
+      ]
+    },
+    {
+      "domain": "bluetooth",
+      "pid": 4210,
+      "uid": 1002,
+      "gid": 1002,
+      "user_name": "bluetooth",
+      "groups": [
+        1002,
+        3003
+      ],
+      "cap_eff": "0x0000000000003000",
+      "cap_names": [
+        "CAP_NET_ADMIN",
+        "CAP_NET_RAW"
+      ],
+      "seccomp_mode": 2,
+      "seccomp_profile": "SECCOMP_FILTER_APP",
+      "mount_namespace_id": "mnt:[4026532640]",
+      "mounts": [
+        {
+          "mount_point": "/",
+          "fs_type": "ext4",
+          "options": [
+            "ro",
+            "seclabel"
+          ],
+          "source_dev": "/dev/block/dm-0",
+          "is_writable": false
+        },
+        {
+          "mount_point": "/dev",
+          "fs_type": "tmpfs",
+          "options": [
+            "rw",
+            "nosuid",
+            "seclabel"
+          ],
+          "source_dev": "tmpfs",
+          "is_writable": true
+        },
+        {
+          "mount_point": "/dev/binderfs",
+          "fs_type": "binder",
+          "options": [
+            "rw"
+          ],
+          "source_dev": "binder",
+          "is_writable": true
+        },
+        {
+          "mount_point": "/dev/socket",
+          "fs_type": "tmpfs",
+          "options": [
+            "rw",
+            "seclabel"
+          ],
+          "source_dev": "tmpfs",
+          "is_writable": true
+        },
+        {
+          "mount_point": "/data",
+          "fs_type": "f2fs",
+          "options": [
+            "rw",
+            "nosuid",
+            "nodev",
+            "seclabel"
+          ],
+          "source_dev": "/dev/block/dm-5",
+          "is_writable": true
+        }
+      ],
+      "blocked_syscalls": [
+        "ptrace",
+        "kexec_load",
+        "init_module"
+      ]
+    },
+    {
+      "domain": "netd",
+      "pid": 740,
+      "uid": 0,
+      "gid": 0,
+      "user_name": "root",
+      "groups": [
+        0,
+        3003
+      ],
+      "cap_eff": "0x0000000000003400",
+      "cap_names": [
+        "CAP_NET_ADMIN",
+        "CAP_NET_RAW",
+        "CAP_NET_BIND_SERVICE"
+      ],
+      "seccomp_mode": 0,
+      "seccomp_profile": "SECCOMP_FILTER_NONE",
+      "mount_namespace_id": "mnt:[4026531840]",
+      "mounts": [
+        {
+          "mount_point": "/",
+          "fs_type": "ext4",
+          "options": [
+            "ro",
+            "seclabel"
+          ],
+          "source_dev": "/dev/block/dm-0",
+          "is_writable": false
+        },
+        {
+          "mount_point": "/dev",
+          "fs_type": "tmpfs",
+          "options": [
+            "rw",
+            "nosuid",
+            "seclabel"
+          ],
+          "source_dev": "tmpfs",
+          "is_writable": true
+        },
+        {
+          "mount_point": "/dev/binderfs",
+          "fs_type": "binder",
+          "options": [
+            "rw"
+          ],
+          "source_dev": "binder",
+          "is_writable": true
+        },
+        {
+          "mount_point": "/dev/socket",
+          "fs_type": "tmpfs",
+          "options": [
+            "rw",
+            "seclabel"
+          ],
+          "source_dev": "tmpfs",
+          "is_writable": true
+        },
+        {
+          "mount_point": "/data",
+          "fs_type": "f2fs",
+          "options": [
+            "rw",
+            "nosuid",
+            "nodev",
+            "seclabel"
+          ],
+          "source_dev": "/dev/block/dm-5",
+          "is_writable": true
+        },
+        {
+          "mount_point": "/vendor",
+          "fs_type": "ext4",
+          "options": [
+            "ro",
+            "seclabel"
+          ],
+          "source_dev": "/dev/block/dm-2",
+          "is_writable": false
+        },
+        {
+          "mount_point": "/mnt/vendor/persist",
+          "fs_type": "ext4",
+          "options": [
+            "rw",
+            "nosuid",
+            "nodev",
+            "seclabel"
+          ],
+          "source_dev": "/dev/block/by-name/persist",
+          "is_writable": true
+        }
+      ],
+      "blocked_syscalls": []
+    },
+    {
+      "domain": "vold",
+      "pid": 510,
+      "uid": 0,
+      "gid": 0,
+      "user_name": "root",
+      "groups": [
+        0
+      ],
+      "cap_eff": "0x0000000000200003",
+      "cap_names": [
+        "CAP_SYS_ADMIN",
+        "CAP_DAC_OVERRIDE",
+        "CAP_CHOWN"
+      ],
+      "seccomp_mode": 0,
+      "seccomp_profile": "SECCOMP_FILTER_NONE",
+      "mount_namespace_id": "mnt:[4026531840]",
+      "mounts": [
+        {
+          "mount_point": "/",
+          "fs_type": "ext4",
+          "options": [
+            "ro",
+            "seclabel"
+          ],
+          "source_dev": "/dev/block/dm-0",
+          "is_writable": false
+        },
+        {
+          "mount_point": "/dev",
+          "fs_type": "tmpfs",
+          "options": [
+            "rw",
+            "nosuid",
+            "seclabel"
+          ],
+          "source_dev": "tmpfs",
+          "is_writable": true
+        },
+        {
+          "mount_point": "/dev/binderfs",
+          "fs_type": "binder",
+          "options": [
+            "rw"
+          ],
+          "source_dev": "binder",
+          "is_writable": true
+        },
+        {
+          "mount_point": "/dev/socket",
+          "fs_type": "tmpfs",
+          "options": [
+            "rw",
+            "seclabel"
+          ],
+          "source_dev": "tmpfs",
+          "is_writable": true
+        },
+        {
+          "mount_point": "/data",
+          "fs_type": "f2fs",
+          "options": [
+            "rw",
+            "nosuid",
+            "nodev",
+            "seclabel"
+          ],
+          "source_dev": "/dev/block/dm-5",
+          "is_writable": true
+        },
+        {
+          "mount_point": "/vendor",
+          "fs_type": "ext4",
+          "options": [
+            "ro",
+            "seclabel"
+          ],
+          "source_dev": "/dev/block/dm-2",
+          "is_writable": false
+        },
+        {
+          "mount_point": "/mnt/vendor/persist",
+          "fs_type": "ext4",
+          "options": [
+            "rw",
+            "nosuid",
+            "nodev",
+            "seclabel"
+          ],
+          "source_dev": "/dev/block/by-name/persist",
+          "is_writable": true
+        }
+      ],
+      "blocked_syscalls": []
+    },
+    {
+      "domain": "installd",
+      "pid": 820,
+      "uid": 0,
+      "gid": 0,
+      "user_name": "root",
+      "groups": [
+        0
+      ],
+      "cap_eff": "0x000000000000000b",
+      "cap_names": [
+        "CAP_DAC_OVERRIDE",
+        "CAP_CHOWN",
+        "CAP_FOWNER"
+      ],
+      "seccomp_mode": 0,
+      "seccomp_profile": "SECCOMP_FILTER_NONE",
+      "mount_namespace_id": "mnt:[4026531840]",
+      "mounts": [
+        {
+          "mount_point": "/",
+          "fs_type": "ext4",
+          "options": [
+            "ro",
+            "seclabel"
+          ],
+          "source_dev": "/dev/block/dm-0",
+          "is_writable": false
+        },
+        {
+          "mount_point": "/dev",
+          "fs_type": "tmpfs",
+          "options": [
+            "rw",
+            "nosuid",
+            "seclabel"
+          ],
+          "source_dev": "tmpfs",
+          "is_writable": true
+        },
+        {
+          "mount_point": "/dev/binderfs",
+          "fs_type": "binder",
+          "options": [
+            "rw"
+          ],
+          "source_dev": "binder",
+          "is_writable": true
+        },
+        {
+          "mount_point": "/dev/socket",
+          "fs_type": "tmpfs",
+          "options": [
+            "rw",
+            "seclabel"
+          ],
+          "source_dev": "tmpfs",
+          "is_writable": true
+        },
+        {
+          "mount_point": "/data",
+          "fs_type": "f2fs",
+          "options": [
+            "rw",
+            "nosuid",
+            "nodev",
+            "seclabel"
+          ],
+          "source_dev": "/dev/block/dm-5",
+          "is_writable": true
+        },
+        {
+          "mount_point": "/vendor",
+          "fs_type": "ext4",
+          "options": [
+            "ro",
+            "seclabel"
+          ],
+          "source_dev": "/dev/block/dm-2",
+          "is_writable": false
+        },
+        {
+          "mount_point": "/mnt/vendor/persist",
+          "fs_type": "ext4",
+          "options": [
+            "rw",
+            "nosuid",
+            "nodev",
+            "seclabel"
+          ],
+          "source_dev": "/dev/block/by-name/persist",
+          "is_writable": true
+        }
+      ],
+      "blocked_syscalls": []
+    },
+    {
+      "domain": "logd",
+      "pid": 480,
+      "uid": 1036,
+      "gid": 1036,
+      "user_name": "logd",
+      "groups": [
+        1036,
+        1007
+      ],
+      "cap_eff": "0x0000000440000000",
+      "cap_names": [
+        "CAP_SYSLOG",
+        "CAP_AUDIT_CONTROL"
+      ],
+      "seccomp_mode": 2,
+      "seccomp_profile": "SECCOMP_FILTER_SYSTEM",
+      "mount_namespace_id": "mnt:[4026531840]",
+      "mounts": [
+        {
+          "mount_point": "/",
+          "fs_type": "ext4",
+          "options": [
+            "ro",
+            "seclabel"
+          ],
+          "source_dev": "/dev/block/dm-0",
+          "is_writable": false
+        },
+        {
+          "mount_point": "/dev",
+          "fs_type": "tmpfs",
+          "options": [
+            "rw",
+            "nosuid",
+            "seclabel"
+          ],
+          "source_dev": "tmpfs",
+          "is_writable": true
+        },
+        {
+          "mount_point": "/dev/binderfs",
+          "fs_type": "binder",
+          "options": [
+            "rw"
+          ],
+          "source_dev": "binder",
+          "is_writable": true
+        },
+        {
+          "mount_point": "/dev/socket",
+          "fs_type": "tmpfs",
+          "options": [
+            "rw",
+            "seclabel"
+          ],
+          "source_dev": "tmpfs",
+          "is_writable": true
+        },
+        {
+          "mount_point": "/data",
+          "fs_type": "f2fs",
+          "options": [
+            "rw",
+            "nosuid",
+            "nodev",
+            "seclabel"
+          ],
+          "source_dev": "/dev/block/dm-5",
+          "is_writable": true
+        },
+        {
+          "mount_point": "/vendor",
+          "fs_type": "ext4",
+          "options": [
+            "ro",
+            "seclabel"
+          ],
+          "source_dev": "/dev/block/dm-2",
+          "is_writable": false
+        },
+        {
+          "mount_point": "/mnt/vendor/persist",
+          "fs_type": "ext4",
+          "options": [
+            "rw",
+            "nosuid",
+            "nodev",
+            "seclabel"
+          ],
+          "source_dev": "/dev/block/by-name/persist",
+          "is_writable": true
+        }
+      ],
+      "blocked_syscalls": [
+        "kexec_load",
+        "init_module"
+      ]
+    },
+    {
+      "domain": "lmkd",
+      "pid": 492,
+      "uid": 1069,
+      "gid": 1069,
+      "user_name": "lmkd",
+      "groups": [
+        1069,
+        1000
+      ],
+      "cap_eff": "0x0000000000800020",
+      "cap_names": [
+        "CAP_KILL",
+        "CAP_SYS_NICE"
+      ],
+      "seccomp_mode": 2,
+      "seccomp_profile": "SECCOMP_FILTER_SYSTEM",
+      "mount_namespace_id": "mnt:[4026531840]",
+      "mounts": [
+        {
+          "mount_point": "/",
+          "fs_type": "ext4",
+          "options": [
+            "ro",
+            "seclabel"
+          ],
+          "source_dev": "/dev/block/dm-0",
+          "is_writable": false
+        },
+        {
+          "mount_point": "/dev",
+          "fs_type": "tmpfs",
+          "options": [
+            "rw",
+            "nosuid",
+            "seclabel"
+          ],
+          "source_dev": "tmpfs",
+          "is_writable": true
+        },
+        {
+          "mount_point": "/dev/binderfs",
+          "fs_type": "binder",
+          "options": [
+            "rw"
+          ],
+          "source_dev": "binder",
+          "is_writable": true
+        },
+        {
+          "mount_point": "/dev/socket",
+          "fs_type": "tmpfs",
+          "options": [
+            "rw",
+            "seclabel"
+          ],
+          "source_dev": "tmpfs",
+          "is_writable": true
+        },
+        {
+          "mount_point": "/data",
+          "fs_type": "f2fs",
+          "options": [
+            "rw",
+            "nosuid",
+            "nodev",
+            "seclabel"
+          ],
+          "source_dev": "/dev/block/dm-5",
+          "is_writable": true
+        },
+        {
+          "mount_point": "/vendor",
+          "fs_type": "ext4",
+          "options": [
+            "ro",
+            "seclabel"
+          ],
+          "source_dev": "/dev/block/dm-2",
+          "is_writable": false
+        },
+        {
+          "mount_point": "/mnt/vendor/persist",
+          "fs_type": "ext4",
+          "options": [
+            "rw",
+            "nosuid",
+            "nodev",
+            "seclabel"
+          ],
+          "source_dev": "/dev/block/by-name/persist",
+          "is_writable": true
+        }
+      ],
+      "blocked_syscalls": [
+        "kexec_load",
+        "init_module"
+      ]
+    },
+    {
+      "domain": "tombstoned",
+      "pid": 530,
+      "uid": 1058,
+      "gid": 1058,
+      "user_name": "tombstoned",
+      "groups": [
+        1058,
+        1000
+      ],
+      "cap_eff": "0x0000000000000000",
+      "cap_names": [],
+      "seccomp_mode": 2,
+      "seccomp_profile": "SECCOMP_FILTER_SYSTEM",
+      "mount_namespace_id": "mnt:[4026531840]",
+      "mounts": [
+        {
+          "mount_point": "/",
+          "fs_type": "ext4",
+          "options": [
+            "ro",
+            "seclabel"
+          ],
+          "source_dev": "/dev/block/dm-0",
+          "is_writable": false
+        },
+        {
+          "mount_point": "/dev",
+          "fs_type": "tmpfs",
+          "options": [
+            "rw",
+            "nosuid",
+            "seclabel"
+          ],
+          "source_dev": "tmpfs",
+          "is_writable": true
+        },
+        {
+          "mount_point": "/dev/binderfs",
+          "fs_type": "binder",
+          "options": [
+            "rw"
+          ],
+          "source_dev": "binder",
+          "is_writable": true
+        },
+        {
+          "mount_point": "/dev/socket",
+          "fs_type": "tmpfs",
+          "options": [
+            "rw",
+            "seclabel"
+          ],
+          "source_dev": "tmpfs",
+          "is_writable": true
+        },
+        {
+          "mount_point": "/data",
+          "fs_type": "f2fs",
+          "options": [
+            "rw",
+            "nosuid",
+            "nodev",
+            "seclabel"
+          ],
+          "source_dev": "/dev/block/dm-5",
+          "is_writable": true
+        },
+        {
+          "mount_point": "/vendor",
+          "fs_type": "ext4",
+          "options": [
+            "ro",
+            "seclabel"
+          ],
+          "source_dev": "/dev/block/dm-2",
+          "is_writable": false
+        },
+        {
+          "mount_point": "/mnt/vendor/persist",
+          "fs_type": "ext4",
+          "options": [
+            "rw",
+            "nosuid",
+            "nodev",
+            "seclabel"
+          ],
+          "source_dev": "/dev/block/by-name/persist",
+          "is_writable": true
+        }
+      ],
+      "blocked_syscalls": [
+        "kexec_load",
+        "init_module"
+      ]
+    },
+    {
+      "domain": "servicemanager",
+      "pid": 450,
+      "uid": 1000,
+      "gid": 1000,
+      "user_name": "system",
+      "groups": [
+        1000
+      ],
+      "cap_eff": "0x0000000000000000",
+      "cap_names": [],
+      "seccomp_mode": 2,
+      "seccomp_profile": "SECCOMP_FILTER_SYSTEM",
+      "mount_namespace_id": "mnt:[4026531840]",
+      "mounts": [
+        {
+          "mount_point": "/",
+          "fs_type": "ext4",
+          "options": [
+            "ro",
+            "seclabel"
+          ],
+          "source_dev": "/dev/block/dm-0",
+          "is_writable": false
+        },
+        {
+          "mount_point": "/dev",
+          "fs_type": "tmpfs",
+          "options": [
+            "rw",
+            "nosuid",
+            "seclabel"
+          ],
+          "source_dev": "tmpfs",
+          "is_writable": true
+        },
+        {
+          "mount_point": "/dev/binderfs",
+          "fs_type": "binder",
+          "options": [
+            "rw"
+          ],
+          "source_dev": "binder",
+          "is_writable": true
+        },
+        {
+          "mount_point": "/dev/socket",
+          "fs_type": "tmpfs",
+          "options": [
+            "rw",
+            "seclabel"
+          ],
+          "source_dev": "tmpfs",
+          "is_writable": true
+        },
+        {
+          "mount_point": "/data",
+          "fs_type": "f2fs",
+          "options": [
+            "rw",
+            "nosuid",
+            "nodev",
+            "seclabel"
+          ],
+          "source_dev": "/dev/block/dm-5",
+          "is_writable": true
+        },
+        {
+          "mount_point": "/vendor",
+          "fs_type": "ext4",
+          "options": [
+            "ro",
+            "seclabel"
+          ],
+          "source_dev": "/dev/block/dm-2",
+          "is_writable": false
+        },
+        {
+          "mount_point": "/mnt/vendor/persist",
+          "fs_type": "ext4",
+          "options": [
+            "rw",
+            "nosuid",
+            "nodev",
+            "seclabel"
+          ],
+          "source_dev": "/dev/block/by-name/persist",
+          "is_writable": true
+        }
+      ],
+      "blocked_syscalls": [
+        "kexec_load",
+        "init_module"
+      ]
+    },
+    {
+      "domain": "hwservicemanager",
+      "pid": 451,
+      "uid": 1000,
+      "gid": 1000,
+      "user_name": "system",
+      "groups": [
+        1000
+      ],
+      "cap_eff": "0x0000000000000000",
+      "cap_names": [],
+      "seccomp_mode": 2,
+      "seccomp_profile": "SECCOMP_FILTER_SYSTEM",
+      "mount_namespace_id": "mnt:[4026531840]",
+      "mounts": [
+        {
+          "mount_point": "/",
+          "fs_type": "ext4",
+          "options": [
+            "ro",
+            "seclabel"
+          ],
+          "source_dev": "/dev/block/dm-0",
+          "is_writable": false
+        },
+        {
+          "mount_point": "/dev",
+          "fs_type": "tmpfs",
+          "options": [
+            "rw",
+            "nosuid",
+            "seclabel"
+          ],
+          "source_dev": "tmpfs",
+          "is_writable": true
+        },
+        {
+          "mount_point": "/dev/binderfs",
+          "fs_type": "binder",
+          "options": [
+            "rw"
+          ],
+          "source_dev": "binder",
+          "is_writable": true
+        },
+        {
+          "mount_point": "/dev/socket",
+          "fs_type": "tmpfs",
+          "options": [
+            "rw",
+            "seclabel"
+          ],
+          "source_dev": "tmpfs",
+          "is_writable": true
+        },
+        {
+          "mount_point": "/data",
+          "fs_type": "f2fs",
+          "options": [
+            "rw",
+            "nosuid",
+            "nodev",
+            "seclabel"
+          ],
+          "source_dev": "/dev/block/dm-5",
+          "is_writable": true
+        },
+        {
+          "mount_point": "/vendor",
+          "fs_type": "ext4",
+          "options": [
+            "ro",
+            "seclabel"
+          ],
+          "source_dev": "/dev/block/dm-2",
+          "is_writable": false
+        },
+        {
+          "mount_point": "/mnt/vendor/persist",
+          "fs_type": "ext4",
+          "options": [
+            "rw",
+            "nosuid",
+            "nodev",
+            "seclabel"
+          ],
+          "source_dev": "/dev/block/by-name/persist",
+          "is_writable": true
+        }
+      ],
+      "blocked_syscalls": [
+        "kexec_load",
+        "init_module"
+      ]
+    },
+    {
+      "domain": "vndservicemanager",
+      "pid": 452,
+      "uid": 1000,
+      "gid": 1000,
+      "user_name": "system",
+      "groups": [
+        1000
+      ],
+      "cap_eff": "0x0000000000000000",
+      "cap_names": [],
+      "seccomp_mode": 2,
+      "seccomp_profile": "SECCOMP_FILTER_VENDOR_HAL",
+      "mount_namespace_id": "mnt:[4026531840]",
+      "mounts": [
+        {
+          "mount_point": "/",
+          "fs_type": "ext4",
+          "options": [
+            "ro",
+            "seclabel"
+          ],
+          "source_dev": "/dev/block/dm-0",
+          "is_writable": false
+        },
+        {
+          "mount_point": "/dev",
+          "fs_type": "tmpfs",
+          "options": [
+            "rw",
+            "nosuid",
+            "seclabel"
+          ],
+          "source_dev": "tmpfs",
+          "is_writable": true
+        },
+        {
+          "mount_point": "/dev/binderfs",
+          "fs_type": "binder",
+          "options": [
+            "rw"
+          ],
+          "source_dev": "binder",
+          "is_writable": true
+        },
+        {
+          "mount_point": "/dev/socket",
+          "fs_type": "tmpfs",
+          "options": [
+            "rw",
+            "seclabel"
+          ],
+          "source_dev": "tmpfs",
+          "is_writable": true
+        },
+        {
+          "mount_point": "/data",
+          "fs_type": "f2fs",
+          "options": [
+            "rw",
+            "nosuid",
+            "nodev",
+            "seclabel"
+          ],
+          "source_dev": "/dev/block/dm-5",
+          "is_writable": true
+        },
+        {
+          "mount_point": "/vendor",
+          "fs_type": "ext4",
+          "options": [
+            "ro",
+            "seclabel"
+          ],
+          "source_dev": "/dev/block/dm-2",
+          "is_writable": false
+        },
+        {
+          "mount_point": "/mnt/vendor/persist",
+          "fs_type": "ext4",
+          "options": [
+            "rw",
+            "nosuid",
+            "nodev",
+            "seclabel"
+          ],
+          "source_dev": "/dev/block/by-name/persist",
+          "is_writable": true
+        }
+      ],
+      "blocked_syscalls": [
+        "kexec_load",
+        "init_module"
+      ]
     }
   ],
   "device_nodes": [
@@ -1148,6 +3598,33 @@
       "is_socket": false
     },
     {
+      "path": "/dev/video0",
+      "selinux_type": "video_device",
+      "mode": "0660",
+      "uid": 1047,
+      "gid": 1006,
+      "is_chr_dev": true,
+      "is_socket": false
+    },
+    {
+      "path": "/dev/tee0",
+      "selinux_type": "tee_device",
+      "mode": "0660",
+      "uid": 1017,
+      "gid": 1017,
+      "is_chr_dev": true,
+      "is_socket": false
+    },
+    {
+      "path": "/dev/ttyHS0",
+      "selinux_type": "hci_attach_dev",
+      "mode": "0660",
+      "uid": 1002,
+      "gid": 1002,
+      "is_chr_dev": true,
+      "is_socket": false
+    },
+    {
       "path": "/dev/oem_diag",
       "selinux_type": "oem_diag_device",
       "mode": "0666",
@@ -1171,6 +3648,60 @@
       "mode": "0666",
       "uid": 1000,
       "gid": 1007,
+      "is_chr_dev": false,
+      "is_socket": true
+    },
+    {
+      "path": "/dev/socket/zygote",
+      "selinux_type": "zygote_socket",
+      "mode": "0660",
+      "uid": 0,
+      "gid": 1000,
+      "is_chr_dev": false,
+      "is_socket": true
+    },
+    {
+      "path": "/dev/socket/usap_pool_primary",
+      "selinux_type": "usap_pool_primary_socket",
+      "mode": "0660",
+      "uid": 0,
+      "gid": 1000,
+      "is_chr_dev": false,
+      "is_socket": true
+    },
+    {
+      "path": "/dev/socket/dnsproxyd",
+      "selinux_type": "dnsproxyd_socket",
+      "mode": "0666",
+      "uid": 0,
+      "gid": 3003,
+      "is_chr_dev": false,
+      "is_socket": true
+    },
+    {
+      "path": "/dev/socket/fwmarkd",
+      "selinux_type": "fwmarkd_socket",
+      "mode": "0666",
+      "uid": 0,
+      "gid": 3003,
+      "is_chr_dev": false,
+      "is_socket": true
+    },
+    {
+      "path": "/dev/socket/lmkd",
+      "selinux_type": "lmkd_socket",
+      "mode": "0660",
+      "uid": 0,
+      "gid": 1000,
+      "is_chr_dev": false,
+      "is_socket": true
+    },
+    {
+      "path": "/dev/socket/tombstoned_crash",
+      "selinux_type": "tombstoned_crash_socket",
+      "mode": "0666",
+      "uid": 1058,
+      "gid": 1000,
       "is_chr_dev": false,
       "is_socket": true
     },

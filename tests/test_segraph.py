@@ -487,7 +487,24 @@ class TestSEGraphAndroid(unittest.TestCase):
             self.assertIn("oem_flagship_v2", content)
             self.assertIn("aosp_android15", content)
             self.assertIn("pixel9_android16", content)
+            self.assertIn('"zygote"', content)
+            self.assertIn('"webview_zygote"', content)
+            self.assertIn('"isolated_app"', content)
+            self.assertIn('"shell"', content)
+            self.assertIn('"netd"', content)
+            self.assertIn('"vold"', content)
+            self.assertIn('"installd"', content)
+            self.assertIn('id="btn-usage"', content)
+            self.assertIn('id="usage-modal"', content)
             self.assertIn('id="mode-pill">DEMO<', content)
+
+        # Verify core AOSP domains (zygote, shell, priv_app, vold, netd, etc.) & untrusted_app -> zygote path
+        aosp_graph = SEAttackGraph.from_paths(snapshot_dir=self.aosp15_dir)
+        for dom in ("zygote", "webview_zygote", "app_zygote", "isolated_app", "priv_app", "shell", "init", "netd", "vold", "installd", "keystore"):
+            self.assertIn(dom, aosp_graph.nodes)
+        zygote_paths = aosp_graph.find_paths("untrusted_app", "zygote", max_hops=4)
+        self.assertGreaterEqual(len(zygote_paths), 1)
+        self.assertEqual(zygote_paths[0].hops[-1].target, "zygote")
 
 
 if __name__ == "__main__":
