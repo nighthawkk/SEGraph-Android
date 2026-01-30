@@ -13,7 +13,8 @@ from .graph_engine import SEAttackGraph, format_path_cli_output
 from .ioctl_analyzer import analyze_ioctl_surface, format_ioctl_audit_table
 from .mcp_server import DEFAULT_SNAPSHOT_DIR, export_llm_tool_schemas, mcp
 from .sample_generator import generate_all_samples
-from .visualizer import export_interactive_html, export_oem_diff_html
+from .visualizer import export_github_pages_demo, export_interactive_html, export_oem_diff_html
+from .web_server import run_workbench_server
 
 
 def _resolve_default_snapshot(snap_or_dump: str | None, policy: str | None) -> str | Path | None:
@@ -191,6 +192,23 @@ def cmd_blast_radius(args: argparse.Namespace) -> int:
     return 0
 
 
+def cmd_ui(args: argparse.Namespace) -> int:
+    return run_workbench_server(
+        host=args.host,
+        port=args.port,
+        snapshot_path=args.dump or args.snapshot,
+        baseline_path=args.baseline,
+        open_browser=not args.no_browser,
+    )
+
+
+def cmd_export_demo(args: argparse.Namespace) -> int:
+    repo_root = Path(__file__).resolve().parents[2]
+    out_file = export_github_pages_demo(repo_root=repo_root, output_path=args.output)
+    print(f"[+] Exported interactive GitHub Pages Web UI to: {out_file}")
+    return 0
+
+
 def build_arg_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(
         prog="segraph",
@@ -268,7 +286,19 @@ def build_arg_parser() -> argparse.ArgumentParser:
         help="Target LLM tool schema format (default: openai)",
     )
 
-    # 8. segraph generate-samples & mcp
+    # 8. segraph ui & export-demo
+    p_ui = sub.add_parser("ui", help="Launch the interactive Pitch-Carbon + Signal-Crimson Web UI workbench")
+    p_ui.add_argument("--snapshot", default=None, help="Optional snapshot directory or policy file to load")
+    p_ui.add_argument("--dump", default=None, help="Optional live device dump directory to load")
+    p_ui.add_argument("--baseline", default=None, help="Optional AOSP baseline JSON profile for OEM diffing")
+    p_ui.add_argument("--host", default="127.0.0.1", help="Bind address (default: 127.0.0.1)")
+    p_ui.add_argument("--port", type=int, default=8765, help="Port to listen on (default: 8765)")
+    p_ui.add_argument("--no-browser", action="store_true", help="Do not automatically open the browser")
+
+    p_demo = sub.add_parser("export-demo", help="Build a standalone multi-snapshot HTML demo (e.g., docs/index.html for GitHub Pages)")
+    p_demo.add_argument("--output", default="docs/index.html", help="Output HTML file path (default: docs/index.html)")
+
+    # 9. segraph generate-samples & mcp
     sub.add_parser("generate-samples", help="Generate reference AOSP 15/16 snapshots, OEM dumps, and baseline profiles")
     sub.add_parser("mcp", help="Start the SEGraph-Android FastMCP stdio server")
 
@@ -294,6 +324,10 @@ def main(argv: Sequence[str] | None = None) -> int:
     if args.command == "llm-tools":
         print(json.dumps(export_llm_tool_schemas(args.format), indent=2))
         return 0
+    if args.command == "ui":
+        return cmd_ui(args)
+    if args.command == "export-demo":
+        return cmd_export_demo(args)
     if args.command == "generate-samples":
         paths = generate_all_samples()
         print(json.dumps(paths, indent=2))

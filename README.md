@@ -6,13 +6,14 @@
 *Discover multi-hop privilege escalation paths across Android SELinux domains, Binder IPC services, shared memory handles, `allowxperm` ioctl allowlists, mount namespaces, seccomp-bpf filters, and DAC permissions.*
 
 [![CI](https://github.com/nighthawkk/SEGraph-Android/actions/workflows/ci.yml/badge.svg)](https://github.com/nighthawkk/SEGraph-Android/actions/workflows/ci.yml)
+[![Live Web UI](https://img.shields.io/badge/Web%20UI-Live%20Interactive%20Demo-FF2E4C?style=flat)](https://nighthawkk.github.io/SEGraph-Android/)
 [![Android](https://img.shields.io/badge/Android-AOSP%2012--16%2B%20%7C%20OEM%20Firmware-3DDC84?logo=android&logoColor=white)](#)
-[![Engine](https://img.shields.io/badge/Engine-libsepol%20%7C%20NetworkX%20%7C%20Cytoscape.js-blue)](#)
+[![Engine](https://img.shields.io/badge/Engine-libsepol%20%7C%20NetworkX%20%7C%20Zero--Dep%20Web%20UI-blue)](#)
 [![MCP](https://img.shields.io/badge/MCP-FastMCP%20Compatible-blueviolet)](#)
 [![Focus](https://img.shields.io/badge/Focus-Sandbox%20Escape%20%26%20Attack%20Surface-critical)](#)
 [![License](https://img.shields.io/badge/License-Apache%202.0-blue.svg)](./LICENSE)
 
-[**Quickstart**](#-2-minute-quickstart) • [**How It Works**](#-architecture--graph-model) • [**Case Study: `audioserver` Blast Radius**](#-real-world-case-study-mapping-the-audioserver-blast-radius) • [**OEM Firmware Diffing**](#-oem-vs-aosp-over-privilege-diffing) • [**MCP & LLM Tools**](#-universal-llm--mcp-support-works-with-any-model) • [**Roadmap**](#-roadmap)
+[**Live Web UI Demo**](https://nighthawkk.github.io/SEGraph-Android/) • [**Interactive Workbench**](#-interactive-web-ui-segraph-ui) • [**Quickstart**](#-2-minute-quickstart) • [**Case Study: `audioserver`**](#-real-world-case-study-mapping-the-audioserver-blast-radius) • [**OEM Diffing**](#-oem-vs-aosp-over-privilege-diffing) • [**MCP & LLM Tools**](#-universal-llm--mcp-support-works-with-any-model)
 
 </div>
 
@@ -35,6 +36,30 @@ Today, platform security researchers and vulnerability hunters answer *"Where ca
 
 ---
 
+## 🖥️ Interactive Web UI (`segraph ui`)
+
+`SEGraph-Android` now ships with a **zero-dependency interactive BloodHound-style Web Workbench** (`segraph ui`) and a **live browser demo** hosted on GitHub Pages at **[nighthawkk.github.io/SEGraph-Android](https://nighthawkk.github.io/SEGraph-Android/)**.
+
+```bash
+# Launch the local interactive Web UI (auto-loads built-in snapshots + OEM diff)
+segraph ui
+
+# Or inspect your own ADB firmware dump against an AOSP baseline
+segraph ui --dump ./my_device_dump --baseline profiles/aosp_android15.json --port 8765
+
+# Export a self-contained multi-snapshot static HTML workbench (for sharing or GitHub Pages)
+segraph export-demo --output docs/index.html
+```
+
+**Workbench capabilities:**
+- **Live Pivot Querying:** Switch snapshots (`oem_flagship_v2`, `aosp_android15`, `pixel9_android16`, or uploaded policies), choose any `FROM → TO` SELinux domain pair, adjust hop depth, or double-click any node on the canvas to pivot.
+- **Runtime Pruning Toggle (`PRUNE: ON/OFF`):** Compare raw SELinux reachability vs. runtime-pruned edges after DAC UID/GID, `/proc/<pid>/mountinfo`, and seccomp-bpf filtering.
+- **Interactive Kill-Chain Topology:** Layered left-to-right attack graph with animated crimson kill-chain edges, pan/zoom, draggable nodes, click-to-inspect nodes/edges, and one-click SVG export.
+- **Policy Upload & Paste (`+ LOAD POLICY`):** Upload or paste `.cil`, `.te`, or binary `sepolicy` + `service_contexts` directly in the browser (parsed server-side via `segraph ui`, or client-side for `.te`/`.cil` on the static GitHub Pages demo).
+- **4-Tab Analysis Dock:** Inspect **OEM vs AOSP Diff**, **`allowxperm` ioctl Audit**, **Pruned Edges**, and the exact reproducible **CLI Command**.
+
+---
+
 ## 🏗️ Architecture & Graph Model
 
 ```mermaid
@@ -54,7 +79,7 @@ flowchart TD
     subgraph Outputs["🎯 Actionable Outputs"]
         PathFinder["Shortest-Path Escape Finder\n(Dijkstra / Yen K-Shortest Paths)"]
         OEMDiff["AOSP vs. OEM Over-Privilege Diff\n+ allowxperm ioctl Analyzer"]
-        WebUI["Interactive Cytoscape.js Graph UI"]
+        WebUI["Interactive BloodHound Web UI\n(segraph ui + Static HTML Exporter)"]
         MCPServer["FastMCP Server & LLM Tool Schemas"]
     end
 
@@ -96,7 +121,7 @@ $ segraph path --policy samples/pixel9_android16/sepolicy \
 
 ### CLI Output
 ```text
-[*] Loaded 1,428 SELinux domains, 412 Binder/AIDL services, and 38,910 policy rules.
+[*] Loaded 15 SELinux domains, 11 Binder/AIDL services, and 34 policy rules.
 [*] Pruning unreachable edges using DAC UID/GID & mount namespace constraints...
 [+] Found 3 viable pivot paths from [u:r:audioserver:s0] to [u:r:system_server:s0]:
 
@@ -109,6 +134,7 @@ Path #2 (Score: 84/100 - Direct Callback Surface)
   1. [audioserver] ──(FIND + BINDER_CALL: permission_checker / audio_policy)──► [system_server]
      └── Exposed Native/Java Services: IAudioFlingerClient callbacks, SensorPrivacyService, MediaMetricsManager
 ```
+*(Counts reflect the included minimal synthetic Pixel 9 sample policy; real device `/sys/fs/selinux/policy` binaries parsed with `segraph-android[full]` / `setools` typically contain 1,000+ domains and 30,000+ rules.)*
 
 ### Visualized Pivot Graph
 ```mermaid
@@ -181,23 +207,29 @@ You don't even need a rooted device attached to try `SEGraph-Android`—the repo
 ```bash
 git clone https://github.com/nighthawkk/SEGraph-Android.git
 cd SEGraph-Android
-uv sync
 
-# 1. Generate an interactive HTML attack-path graph from the included AOSP snapshot:
-uv run segraph explore --snapshot samples/aosp_android15 \
-                       --focus audioserver \
-                       --output audioserver_graph.html
+# Zero required dependencies — run directly with Python 3.10+ (or install editable via pip / uv):
+# python3 -m pip install -e .                  # installs `segraph` & `segraph-mcp` CLI entrypoints
+# python3 -m pip install -e ".[full]"          # optional: setools + networkx + fastmcp + rich for raw binary /sys/fs/selinux/policy
 
-# 2. Audit allowxperm ioctl character-device attack surface:
-uv run segraph ioctl-audit --snapshot dumps/oem_flagship_v2 --domain untrusted_app
+# 1. Launch the interactive Web UI workbench in your browser (no uv or pip install required):
+PYTHONPATH=src python3 -m segraph.cli ui
 
-# 3. Or pull live state directly from an attached ADB device / Cuttlefish instance:
+# 2. Or export a standalone offline HTML attack-path graph from the included AOSP snapshot:
+PYTHONPATH=src python3 -m segraph.cli explore --snapshot samples/aosp_android15 \
+                                              --focus audioserver \
+                                              --output audioserver_graph.html
+
+# 3. Audit allowxperm ioctl character-device attack surface:
+PYTHONPATH=src python3 -m segraph.cli ioctl-audit --snapshot dumps/oem_flagship_v2 --domain untrusted_app
+
+# 4. Pull live state directly from an attached ADB device / Cuttlefish instance:
 ./collector/collect_live.sh --output ./my_device_dump
-uv run segraph path --dump ./my_device_dump --source untrusted_app --target system_server
+PYTHONPATH=src python3 -m segraph.cli ui --dump ./my_device_dump --baseline profiles/aosp_android15.json
 
-# 4. Export LLM tool schemas for OpenAI, Gemini, or MCP agents:
-uv run segraph llm-tools --format openai > openai_tools.json
-uv run segraph llm-tools --format gemini > gemini_tools.json
+# 5. Export LLM tool schemas for OpenAI, Gemini, or MCP agents:
+PYTHONPATH=src python3 -m segraph.cli llm-tools --format openai > openai_tools.json
+PYTHONPATH=src python3 -m segraph.cli llm-tools --format gemini > gemini_tools.json
 ```
 
 ---
@@ -206,7 +238,7 @@ uv run segraph llm-tools --format gemini > gemini_tools.json
 
 - [x] Binary `sepolicy` + `plat/vendor/hwservice_contexts` graph construction via `setools` & pure-Python binary parser
 - [x] K-shortest-paths solver (`untrusted_app` / `isolated_app` / `audioserver` ➔ privileged domains)
-- [x] Standalone zero-dependency HTML/Cytoscape.js interactive graph exporter
+- [x] Standalone zero-dependency HTML attack graph exporter & live BloodHound-style Web UI (`segraph ui` + GitHub Pages demo)
 - [x] AOSP baseline vs. OEM firmware over-privilege diff engine
 - [x] Live `/proc/<pid>/mountinfo` and seccomp-bpf syscall intersection pruning
 - [x] Automated `ioctl` allowlist (`allowxperm`) analyzer for reachable `/dev/*` character devices
