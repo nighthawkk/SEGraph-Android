@@ -1,0 +1,130 @@
+# SEGraph-Android AOSP 15 / Pixel 9 Android 16 Reference SELinux Policy
+type untrusted_app, domain, appdomain;
+type isolated_app, domain, appdomain;
+type webview_zygote, domain, coredomain;
+type audioserver, domain, coredomain;
+type hal_audio_default, domain, halserverdomain, vendor_domain;
+type mediaserver, domain, coredomain;
+type mediacodec, domain, coredomain;
+type cameraserver, domain, coredomain;
+type surfaceflinger, domain, coredomain;
+type system_server, domain, coredomain;
+type servicemanager, domain, coredomain;
+type hwservicemanager, domain, coredomain;
+type vndservicemanager, domain, vendor_domain;
+type init, domain, coredomain;
+type vendor_init, domain, vendor_domain;
+
+type audio_service, service_manager_type;
+type hal_audio_service, service_manager_type;
+type permission_checker_service, service_manager_type;
+type audio_policy_service, service_manager_type;
+type media_S2_service, service_manager_type;
+type surfaceflinger_service, service_manager_type;
+type activity_service, service_manager_type;
+
+type ashmem_device, dev_type;
+type dmabuf_system_heap_device, dev_type;
+type vndbinder_device, dev_type;
+type audio_device, dev_type;
+type gpu_device, dev_type;
+type root_block_device, dev_type;
+type vendor_persist_file, file_type;
+type hal_audio_default_exec, exec_type, file_type;
+
+# Service ownership (service_manager add)
+allow audioserver audio_service:service_manager { add find };
+allow hal_audio_default hal_audio_service:service_manager { add find };
+allow system_server permission_checker_service:service_manager { add find };
+allow system_server audio_policy_service:service_manager { add find };
+allow system_server activity_service:service_manager { add find };
+allow mediaserver media_S2_service:service_manager { add find };
+allow surfaceflinger surfaceflinger_service:service_manager { add find };
+
+# 1. untrusted_app -> audioserver (media.audio_flinger) + shared memory
+allow untrusted_app audio_service:service_manager find;
+allow untrusted_app audioserver:binder { call transfer };
+allow untrusted_app audioserver:fd use;
+allow audioserver untrusted_app:fd use;
+allow untrusted_app ashmem_device:chr_file { read write ioctl };
+allow audioserver ashmem_device:chr_file { read write ioctl };
+
+# 2. audioserver -> hal_audio_default (android.hardware.audio.core.IConfig/default) + FD_USE
+allow audioserver hal_audio_service:service_manager find;
+allow audioserver hal_audio_default:binder { call transfer };
+allow audioserver hal_audio_default:fd use;
+allow hal_audio_default audioserver:fd use;
+allow hal_audio_default dmabuf_system_heap_device:chr_file { read write ioctl };
+
+# 3. hal_audio_default -> system_server (/dev/vndbinder + CALLBACK_TRANSFER)
+allow hal_audio_default vndbinder_device:chr_file { read write ioctl };
+allow hal_audio_default system_server:binder { call transfer };
+
+# 4. Path #2: audioserver -> system_server (Direct Callback Surface: permission_checker / audio_policy)
+allow audioserver permission_checker_service:service_manager find;
+allow audioserver audio_policy_service:service_manager find;
+allow audioserver system_server:binder { call transfer };
+
+# 5. Path #3: audioserver -> mediaserver -> system_server
+allow audioserver media_S2_service:service_manager find;
+allow audioserver mediaserver:binder { call transfer };
+allow mediaserver activity_service:service_manager find;
+allow mediaserver system_server:binder { call transfer };
+
+# 6. Character device ioctl + allowxperm rules on audio_device, ashmem_device, dmabuf, and vndbinder_device
+allow hal_audio_default audio_device:chr_file { read write ioctl };
+allowxperm hal_audio_default audio_device:chr_file ioctl { 0x4100-0x413f };
+allowxperm hal_audio_default vndbinder_device:chr_file ioctl { 0x6200-0x620f };
+allowxperm hal_audio_default dmabuf_system_heap_device:chr_file ioctl { 0x6200-0x6203 };
+allowxperm untrusted_app ashmem_device:chr_file ioctl { 0x7701-0x770d };
+allowxperm audioserver ashmem_device:chr_file ioctl { 0x7701-0x770d };
+allow untrusted_app gpu_device:chr_file { read write ioctl };
+allowxperm untrusted_app gpu_device:chr_file ioctl { 0x4b00-0x4b1f };
+
+# 7. Domain transition: init -> hal_audio_default via hal_audio_default_exec
+type_transition init hal_audio_default_exec:process hal_audio_default;
+allow init hal_audio_default:process transition;
+allow init hal_audio_default_exec:file { read execute entrypoint };
+
+# 8. Theoretical SELinux edges that MUST be pruned at runtime by DAC / mountinfo / seccomp:
+# 8a. Blocked by DAC (root_block_device is 0600 root:root, audioserver is uid=1041 without CAP_DAC_OVERRIDE)
+allow audioserver root_block_device:chr_file { read write ioctl };
+# 8b. Blocked by Mount Namespace Isolation (/mnt/vendor/persist not mounted in untrusted_app mountns)
+allow untrusted_app vendor_persist_file:chr_file { read write ioctl };
+# 8c. Blocked by Seccomp-BPF (isolated_app seccomp profile blocks __NR_ptrace)
+allow isolated_app audioserver:process ptrace;
+
+
+# OEM Flagship v2 Custom Additions (Over-Privileged Vendor Services & Sockets)
+type vendor_diag_service, domain, vendor_domain;
+type hal_perf_oem_default, domain, halserverdomain, vendor_domain;
+type oem_logd_socket, file_type;
+type oem_diag_device, dev_type;
+type oem_perf_device, dev_type;
+type vendor_diag_svc_type, service_manager_type;
+type hal_perf_oem_service, service_manager_type;
+
+permissive vendor_diag_service;
+
+allow vendor_diag_service vendor_diag_svc_type:service_manager { add find };
+allow hal_perf_oem_default hal_perf_oem_service:service_manager { add find };
+
+# Over-privileged Exposure #1: untrusted_app -> vendor_diag_service (CRITICAL)
+allow untrusted_app vendor_diag_svc_type:service_manager find;
+allow untrusted_app vendor_diag_service:binder { call transfer };
+
+# Over-privileged Exposure #2: untrusted_app -> hal_perf_oem_default (CAN_BINDER_CALL + FD_USE, HIGH)
+allow untrusted_app hal_perf_oem_service:service_manager find;
+allow untrusted_app hal_perf_oem_default:binder { call transfer };
+allow untrusted_app hal_perf_oem_default:fd use;
+allow hal_perf_oem_default untrusted_app:fd use;
+
+# Over-privileged Exposure #3: untrusted_app -> oem_logd_socket (/dev/socket/oem_netlog, HIGH)
+allow untrusted_app oem_logd_socket:sock_file write;
+allow untrusted_app oem_logd_socket:unix_stream_socket connectto;
+
+# Over-privileged Exposure #4: allowxperm ioctl vulnerabilities in OEM driver surface
+allow untrusted_app oem_diag_device:chr_file { read write ioctl };
+allow untrusted_app oem_perf_device:chr_file { read write ioctl };
+allowxperm untrusted_app oem_perf_device:chr_file ioctl { 0xd000-0xd1ff };
+allow vendor_diag_service oem_diag_device:chr_file { read write ioctl };

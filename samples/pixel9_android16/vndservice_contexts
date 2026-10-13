@@ -1,0 +1,2 @@
+# VndBinder vndservice_contexts
+vendor.audio.tuningservice                    u:object_r:hal_audio_service:s0

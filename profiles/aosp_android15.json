@@ -1,0 +1,216 @@
+{
+  "profile_version": "1.0",
+  "android_release": "AOSP Android 15 (AP3A)",
+  "domains": [
+    "audioserver",
+    "cameraserver",
+    "hal_audio_default",
+    "hwservicemanager",
+    "init",
+    "isolated_app",
+    "mediacodec",
+    "mediaserver",
+    "servicemanager",
+    "surfaceflinger",
+    "system_server",
+    "untrusted_app",
+    "vendor_init",
+    "vndservicemanager",
+    "webview_zygote"
+  ],
+  "services": [
+    {
+      "service_name": "media.audio_flinger",
+      "selinux_context": "u:object_r:audio_service:s0",
+      "selinux_type": "audio_service",
+      "bus_type": "binder",
+      "owner_domain": "audioserver",
+      "is_cpp_native": true,
+      "exposed_interfaces": [
+        "android.media.IAudioFlingerService",
+        "android.media.IAudioTrack",
+        "android.media.IAudioRecord"
+      ]
+    },
+    {
+      "service_name": "media.audio_policy",
+      "selinux_context": "u:object_r:audio_policy_service:s0",
+      "selinux_type": "audio_policy_service",
+      "bus_type": "binder",
+      "owner_domain": "system_server",
+      "is_cpp_native": false,
+      "exposed_interfaces": []
+    },
+    {
+      "service_name": "permission_checker",
+      "selinux_context": "u:object_r:permission_checker_service:s0",
+      "selinux_type": "permission_checker_service",
+      "bus_type": "binder",
+      "owner_domain": "system_server",
+      "is_cpp_native": true,
+      "exposed_interfaces": [
+        "IAudioFlingerClient callbacks",
+        "SensorPrivacyService",
+        "MediaMetricsManager"
+      ]
+    },
+    {
+      "service_name": "audio_policy",
+      "selinux_context": "u:object_r:audio_policy_service:s0",
+      "selinux_type": "audio_policy_service",
+      "bus_type": "binder",
+      "owner_domain": "system_server",
+      "is_cpp_native": false,
+      "exposed_interfaces": [
+        "IAudioFlingerClient callbacks",
+        "SensorPrivacyService",
+        "MediaMetricsManager"
+      ]
+    },
+    {
+      "service_name": "media.player",
+      "selinux_context": "u:object_r:media_S2_service:s0",
+      "selinux_type": "media_S2_service",
+      "bus_type": "binder",
+      "owner_domain": "mediaserver",
+      "is_cpp_native": true,
+      "exposed_interfaces": []
+    },
+    {
+      "service_name": "SurfaceFlinger",
+      "selinux_context": "u:object_r:surfaceflinger_service:s0",
+      "selinux_type": "surfaceflinger_service",
+      "bus_type": "binder",
+      "owner_domain": "surfaceflinger",
+      "is_cpp_native": true,
+      "exposed_interfaces": []
+    },
+    {
+      "service_name": "activity",
+      "selinux_context": "u:object_r:activity_service:s0",
+      "selinux_type": "activity_service",
+      "bus_type": "binder",
+      "owner_domain": "system_server",
+      "is_cpp_native": false,
+      "exposed_interfaces": []
+    },
+    {
+      "service_name": "android.hardware.audio.core.IConfig/default",
+      "selinux_context": "u:object_r:hal_audio_service:s0",
+      "selinux_type": "hal_audio_service",
+      "bus_type": "binder",
+      "owner_domain": "hal_audio_default",
+      "is_cpp_native": true,
+      "exposed_interfaces": [
+        "android.hardware.audio.core.IConfig",
+        "android.hardware.audio.core.IModule",
+        "android.hardware.audio.effect.IFactory"
+      ]
+    },
+    {
+      "service_name": "android.hardware.audio.core.IModule/default",
+      "selinux_context": "u:object_r:hal_audio_service:s0",
+      "selinux_type": "hal_audio_service",
+      "bus_type": "binder",
+      "owner_domain": "hal_audio_default",
+      "is_cpp_native": true,
+      "exposed_interfaces": []
+    },
+    {
+      "service_name": "android.hardware.audio@7.1::IDevicesFactory",
+      "selinux_context": "u:object_r:hal_audio_service:s0",
+      "selinux_type": "hal_audio_service",
+      "bus_type": "hwbinder",
+      "owner_domain": "hal_audio_default",
+      "is_cpp_native": true,
+      "exposed_interfaces": []
+    },
+    {
+      "service_name": "vendor.audio.tuningservice",
+      "selinux_context": "u:object_r:hal_audio_service:s0",
+      "selinux_type": "hal_audio_service",
+      "bus_type": "binder",
+      "owner_domain": "hal_audio_default",
+      "is_cpp_native": true,
+      "exposed_interfaces": []
+    }
+  ],
+  "edges_by_source": {
+    "audioserver": [
+      {
+        "target": "hal_audio_default",
+        "edge_type": "CAN_PASS_FD",
+        "service_or_node": "android.hardware.audio.core.IConfig/default",
+        "has_fd_use": true
+      },
+      {
+        "target": "mediaserver",
+        "edge_type": "CAN_BINDER_CALL",
+        "service_or_node": "media.player",
+        "has_fd_use": false
+      },
+      {
+        "target": "system_server",
+        "edge_type": "CAN_BINDER_CALL",
+        "service_or_node": "permission_checker / audio_policy",
+        "has_fd_use": false
+      }
+    ],
+    "hal_audio_default": [
+      {
+        "target": "system_server",
+        "edge_type": "CAN_BINDER_CALL",
+        "service_or_node": "/dev/vndbinder",
+        "has_fd_use": false
+      },
+      {
+        "target": "audio_device",
+        "edge_type": "CAN_IOCTL_CHR_DEV",
+        "service_or_node": "/dev/snd/pcmC0D0p",
+        "has_fd_use": false
+      },
+      {
+        "target": "dmabuf_system_heap_device",
+        "edge_type": "CAN_IOCTL_CHR_DEV",
+        "service_or_node": "/dev/dma_heap/system",
+        "has_fd_use": false
+      },
+      {
+        "target": "vndbinder_device",
+        "edge_type": "CAN_IOCTL_CHR_DEV",
+        "service_or_node": "/dev/vndbinder",
+        "has_fd_use": false
+      }
+    ],
+    "mediaserver": [
+      {
+        "target": "system_server",
+        "edge_type": "CAN_BINDER_CALL",
+        "service_or_node": "activity",
+        "has_fd_use": false
+      }
+    ],
+    "untrusted_app": [
+      {
+        "target": "audioserver",
+        "edge_type": "CAN_BINDER_CALL",
+        "service_or_node": "media.audio_flinger",
+        "has_fd_use": true
+      },
+      {
+        "target": "gpu_device",
+        "edge_type": "CAN_IOCTL_CHR_DEV",
+        "service_or_node": "/dev/kgsl-3d0",
+        "has_fd_use": false
+      }
+    ],
+    "init": [
+      {
+        "target": "hal_audio_default",
+        "edge_type": "CAN_DOMAIN_TRANSITION",
+        "service_or_node": "hal_audio_default_exec",
+        "has_fd_use": false
+      }
+    ]
+  }
+}
