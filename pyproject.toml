@@ -10,10 +10,15 @@ readme = "README.md"
 license = { text = "Apache-2.0" }
 requires-python = ">=3.10"
 authors = [
-    { name = "SEGraph-Android Contributors" }
+    { name = "Aman Kumar (@nighthawkk)" }
 ]
 keywords = ["android", "selinux", "sepolicy", "binder", "sandbox-escape", "bloodhound", "mcp", "security", "aosp"]
 dependencies = []
+
+[project.urls]
+Homepage = "https://github.com/nighthawkk/SEGraph-Android"
+Repository = "https://github.com/nighthawkk/SEGraph-Android"
+Issues = "https://github.com/nighthawkk/SEGraph-Android/issues"
 
 [project.optional-dependencies]
 full = [

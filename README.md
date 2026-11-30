@@ -5,15 +5,20 @@
 **"BloodHound" for Android Internals, SELinux Policies, and Sandbox Escapes.**  
 *Discover multi-hop privilege escalation paths across Android SELinux domains, Binder IPC services, shared memory handles, `allowxperm` ioctl allowlists, mount namespaces, seccomp-bpf filters, and DAC permissions.*
 
+[![CI](https://github.com/nighthawkk/SEGraph-Android/actions/workflows/ci.yml/badge.svg)](https://github.com/nighthawkk/SEGraph-Android/actions/workflows/ci.yml)
 [![Android](https://img.shields.io/badge/Android-AOSP%2012--16%2B%20%7C%20OEM%20Firmware-3DDC84?logo=android&logoColor=white)](#)
 [![Engine](https://img.shields.io/badge/Engine-libsepol%20%7C%20NetworkX%20%7C%20Cytoscape.js-blue)](#)
 [![MCP](https://img.shields.io/badge/MCP-FastMCP%20Compatible-blueviolet)](#)
 [![Focus](https://img.shields.io/badge/Focus-Sandbox%20Escape%20%26%20Attack%20Surface-critical)](#)
-[![License](https://img.shields.io/badge/License-Apache%202.0-blue.svg)](#)
+[![License](https://img.shields.io/badge/License-Apache%202.0-blue.svg)](./LICENSE)
 
 [**Quickstart**](#-2-minute-quickstart) • [**How It Works**](#-architecture--graph-model) • [**Case Study: `audioserver` Blast Radius**](#-real-world-case-study-mapping-the-audioserver-blast-radius) • [**OEM Firmware Diffing**](#-oem-vs-aosp-over-privilege-diffing) • [**MCP & LLM Tools**](#-universal-llm--mcp-support-works-with-any-model) • [**Roadmap**](#-roadmap)
 
 </div>
+
+<p align="center">
+  <img src="./docs/assets/segraph_demo.gif" alt="SEGraph-Android Walkthrough: Pivot Paths, OEM Diff, allowxperm ioctl Audit, and Kill-Chain Topology" width="100%" />
+</p>
 
 ---
 
@@ -131,6 +136,10 @@ flowchart LR
 
 Vendor customizations frequently introduce permissive SELinux rules or expose custom C++ system/vendor services to `untrusted_app`. Use `segraph diff` to automatically surface high-risk OEM additions:
 
+<p align="center">
+  <img src="./docs/assets/segraph_readme_demo.png" alt="SEGraph-Android Interactive Attack Graph Explorer and OEM Firmware Diff" width="100%" />
+</p>
+
 ```bash
 $ segraph diff --baseline profiles/aosp_android15.json \
                --target dumps/oem_flagship_v2/ \
@@ -170,7 +179,7 @@ $ segraph diff --baseline profiles/aosp_android15.json \
 You don't even need a rooted device attached to try `SEGraph-Android`—the repository includes pre-extracted policy and service context snapshots for stock **AOSP Android 15, Pixel 9 Android 16**, and a synthetic **OEM Flagship v2** firmware dump.
 
 ```bash
-git clone https://github.com/<your-username>/SEGraph-Android.git
+git clone https://github.com/nighthawkk/SEGraph-Android.git
 cd SEGraph-Android
 uv sync
 
@@ -202,6 +211,9 @@ uv run segraph llm-tools --format gemini > gemini_tools.json
 - [x] Live `/proc/<pid>/mountinfo` and seccomp-bpf syscall intersection pruning
 - [x] Automated `ioctl` allowlist (`allowxperm`) analyzer for reachable `/dev/*` character devices
 - [x] MCP Server wrapper so AI agents can query SELinux attack paths during vulnerability triage
+- [ ] `property_contexts` & `init` trigger write-pivot modeling
+- [ ] Live `auditd` / `avc: denied` trace overlay for runtime reachability validation
+- [ ] Prebuilt public baseline profiles for Pixel, Samsung OneUI, and Xiaomi HyperOS factory images
 
 ---
 
