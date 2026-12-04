@@ -342,7 +342,12 @@ class SEAttackGraph:
             if src == sock_tgt:
                 continue
             dev_dac = DEFAULT_DEVICE_NODES_DAC.get(sock_tgt)
-            sock_path = dev_dac.path if dev_dac else f"/dev/socket/{sock_tgt}"
+            if sock_tgt == "init":
+                sock_path = "/dev/socket/property_service"
+            elif sock_tgt == "tombstoned":
+                sock_path = "/dev/socket/tombstoned_crash"
+            else:
+                sock_path = dev_dac.path if dev_dac else f"/dev/socket/{sock_tgt}"
             self._add_candidate_edge(
                 GraphEdge(
                     source=src,

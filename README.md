@@ -121,7 +121,7 @@ $ segraph path --policy samples/pixel9_android16/sepolicy \
 
 ### CLI Output
 ```text
-[*] Loaded 15 SELinux domains, 11 Binder/AIDL services, and 34 policy rules.
+[*] Loaded 36 SELinux domains, 23 Binder/AIDL services, and 158 policy rules.
 [*] Pruning unreachable edges using DAC UID/GID & mount namespace constraints...
 [+] Found 3 viable pivot paths from [u:r:audioserver:s0] to [u:r:system_server:s0]:
 

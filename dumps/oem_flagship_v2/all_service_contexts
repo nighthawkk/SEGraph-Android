@@ -4,11 +4,23 @@ media.audio_policy                        u:object_r:audio_policy_service:s0
 permission_checker                        u:object_r:permission_checker_service:s0
 audio_policy                              u:object_r:audio_policy_service:s0
 media.player                              u:object_r:media_S2_service:s0
+media.codec                               u:object_r:mediacodec_service:s0
+media.camera                              u:object_r:cameraserver_service:s0
 SurfaceFlinger                            u:object_r:surfaceflinger_service:s0
 activity                                  u:object_r:activity_service:s0
+package                                   u:object_r:package_service:s0
+android.system.keystore2.IKeystoreService/default  u:object_r:keystore_service:s0
+bluetooth_manager                         u:object_r:bluetooth_manager_service:s0
+netd                                      u:object_r:netd_service:s0
+vold                                      u:object_r:vold_service:s0
+installd                                  u:object_r:installd_service:s0
 # Vendor AIDL Binder service_contexts
-android.hardware.audio.core.IConfig/default   u:object_r:hal_audio_service:s0
-android.hardware.audio.core.IModule/default   u:object_r:hal_audio_service:s0
+android.hardware.audio.core.IConfig/default         u:object_r:hal_audio_service:s0
+android.hardware.audio.core.IModule/default         u:object_r:hal_audio_service:s0
+android.hardware.camera.provider.ICameraProvider/default  u:object_r:hal_camera_service:s0
+android.hardware.graphics.composer3.IComposer/default     u:object_r:hal_graphics_composer_service:s0
+android.hardware.security.keymint.IKeyMintDevice/default  u:object_r:hal_keymint_service:s0
+android.hardware.bluetooth.IBluetoothHci/default          u:object_r:hal_bluetooth_service:s0
 
 # OEM Flagship v2 Custom Vendor Services
 vendor.oem.diag.IDiagManager/default          u:object_r:vendor_diag_svc_type:s0
