@@ -340,9 +340,9 @@ def build_binary_sepolicy(
         "transitions": [t.to_dict() for t in policy.transitions],
         "metadata": {
             **policy.metadata,
-            "reported_domain_count": reported_domain_count or max(len(policy.domains), 1428),
-            "reported_service_count": reported_service_count or 412,
-            "reported_rule_count": reported_rule_count or max(len(policy.allow_rules), 38910),
+            "reported_domain_count": reported_domain_count if reported_domain_count is not None else len(policy.domains),
+            **({"reported_service_count": reported_service_count} if reported_service_count is not None else {}),
+            "reported_rule_count": reported_rule_count if reported_rule_count is not None else len(policy.allow_rules),
         },
     }
     compressed = zlib.compress(json.dumps(payload_dict, separators=(",", ":")).encode("utf-8"), level=6)

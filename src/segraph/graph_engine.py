@@ -106,15 +106,15 @@ class SEAttackGraph:
 
     @property
     def reported_domain_count(self) -> int:
-        return int(self.policy.metadata.get("reported_domain_count", max(len(self.policy.domains), 1428)))
+        return int(self.policy.metadata.get("reported_domain_count", len(self.policy.domains)))
 
     @property
     def reported_service_count(self) -> int:
-        return int(self.policy.metadata.get("reported_service_count", max(len(self.services), 412)))
+        return int(self.policy.metadata.get("reported_service_count", len(self.services)))
 
     @property
     def reported_rule_count(self) -> int:
-        return int(self.policy.metadata.get("reported_rule_count", max(len(self.policy.allow_rules), 38910)))
+        return int(self.policy.metadata.get("reported_rule_count", len(self.policy.allow_rules)))
 
     def _ensure_node(
         self,

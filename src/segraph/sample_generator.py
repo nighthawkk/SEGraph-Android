@@ -198,9 +198,9 @@ def _write_snapshot_dir(
     bin_bytes = build_binary_sepolicy(
         policy,
         policy_version=33,
-        reported_domain_count=1428,
-        reported_service_count=max(412, len(svc_entries)),
-        reported_rule_count=38910,
+        reported_domain_count=len(policy.domains),
+        reported_service_count=len(svc_entries),
+        reported_rule_count=len(policy.allow_rules),
     )
 
     (target_dir / "sepolicy").write_bytes(bin_bytes)
